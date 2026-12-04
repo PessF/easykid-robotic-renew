@@ -8,7 +8,7 @@ import { motion, Variants } from "framer-motion";
  * - ข้อความ heading มี animation fade-up ทีละบรรทัด (Framer Motion)
  * - ปุ่ม CTA มี animation delay ตามลำดับ
  */
-export const Hero = () => {
+export const Hero = ({ videoUrl }: { videoUrl: string }) => {
   // ตัวอักษรสีสันสำหรับ "EASY KIDS" — สีตาม navbar (Home→Contact)
   const easyKidsColors = [
     { char: "E", color: "#c87df5" },
@@ -62,7 +62,7 @@ export const Hero = () => {
           preload="metadata"
           className="w-full h-full object-cover"
         >
-          <source src="/videos/ek-videonologohero1.mp4" type="video/mp4" />
+          <source src={videoUrl} type="video/mp4" />
           Your browser does not support the video tag.
         </video>
 

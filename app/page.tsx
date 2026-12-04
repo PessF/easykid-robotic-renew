@@ -7,12 +7,15 @@ import { Footer } from "./components/layout/ui/footer";
 import { OurTeam } from "./components/layout/ui/team-section/team";
 import { Contact } from "./components/layout/ui/contact";
 
+import { bannerUrl } from '@/src/server/admin-store.mjs';
+export const dynamic = 'force-dynamic';
+
 export default function Home() {
   return (
     <>
       <Navbar />
       <main className="">
-        <Hero />
+        <Hero videoUrl={bannerUrl()} />
         <About />
         <Courses />
         <OurTeam />

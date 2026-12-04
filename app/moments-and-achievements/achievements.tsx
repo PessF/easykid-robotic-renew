@@ -16,20 +16,23 @@ export interface RewardAlbum {
 }
 
 interface Props {
+  onOpen: (item: RewardAlbum) => void;
   visibleRewards: RewardAlbum[];
   hasMoreRewards: boolean;
   loadMoreRewards: () => void;
   remaining: number;
 }
 
-export function AchievementsTab({ visibleRewards, hasMoreRewards, loadMoreRewards, remaining }: Props) {
+export function AchievementsTab({ onOpen, visibleRewards, hasMoreRewards, loadMoreRewards, remaining }: Props) {
   return (
     <>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
         {visibleRewards.map((item, idx) => (
           <motion.div
             key={item.id}
-            className="group bg-white rounded-2xl shadow-md hover:shadow-2xl transition-all duration-300 hover:-translate-y-1 overflow-hidden"
+            role="button" tabIndex={0} onClick={() => onOpen(item)}
+            onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') {e.preventDefault(); onOpen(item);} }}
+            className="group cursor-pointer bg-white rounded-2xl shadow-md hover:shadow-2xl transition-all duration-300 hover:-translate-y-1 overflow-hidden"
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.35, delay: idx * 0.04 }}
@@ -51,7 +54,7 @@ export function AchievementsTab({ visibleRewards, hasMoreRewards, loadMoreReward
             <div className="p-5">
               <h3 className="text-base font-black text-gray-900 leading-snug mb-1 group-hover:text-amber-600 transition-colors duration-200">{item.title}</h3>
               {item.text && <p className="text-gray-500 text-xs leading-relaxed mb-3">{item.text}</p>}
-              {item.awardTitle && (
+              {(item.awardTitle || item.winners?.some(name => name.trim())) && (
                 <div className="flex items-start gap-2 bg-amber-50 border border-amber-200 rounded-xl px-3 py-2.5">
                   <Award size={15} className="text-amber-500 mt-0.5 shrink-0" />
                   <div>
