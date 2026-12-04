@@ -2,12 +2,12 @@ import { createReadStream } from 'node:fs';
 import { stat } from 'node:fs/promises';
 import { Readable } from 'node:stream';
 import path from 'node:path';
-import { db, uploadDir } from '@/src/server/admin-store.mjs';
+import { db, hasPublishedStore, uploadDir } from '@/src/server/admin-store.mjs';
 
 const mime = { mp4:'video/mp4', jpg:'image/jpeg', png:'image/png', webp:'image/webp' };
 export async function GET(request: Request) {
   const filename = new URL(request.url).searchParams.get('file') ?? '';
-  if (!/^[a-f0-9-]{36}\.(mp4|jpg|png|webp)$/.test(filename) || !db().prepare('SELECT 1 FROM media WHERE filename=?').get(filename)) return new Response(null,{status:404});
+  if (!/^[a-f0-9-]{36}\.(mp4|jpg|png|webp)$/.test(filename) || !hasPublishedStore() || !db().prepare('SELECT 1 FROM media WHERE filename=?').get(filename)) return new Response(null,{status:404});
   const target = path.join(uploadDir, filename);
   const {size} = await stat(target);
   const headers = new Headers({'Content-Type':mime[filename.split('.')[1] as keyof typeof mime], 'Accept-Ranges':'bytes', 'Cache-Control':'public, max-age=31536000, immutable', 'X-Content-Type-Options':'nosniff'});

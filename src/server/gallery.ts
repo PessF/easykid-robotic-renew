@@ -1,5 +1,5 @@
 import { galleryData, type Album } from '@/src/data/gallery';
-import { db, publishedPhotos } from './admin-store.mjs';
+import { db, hasPublishedStore, publishedPhotos } from './admin-store.mjs';
 
 export type Category = 'class' | 'robot' | 'station' | 'event' | 'rewards';
 export type Entry = Album & { revision: number };
@@ -19,6 +19,7 @@ export function readCatalog(): Catalog {
     event: entries([...photos.filter(item => item.kind === 'event'), ...galleryData.events]),
     rewards: entries([...photos.filter(item => item.kind === 'rewards'), ...galleryData.rewards]),
   };
+  if (!hasPublishedStore()) return catalog;
   const conn = db();
   conn.exec('CREATE TABLE IF NOT EXISTS gallery_edits(category TEXT NOT NULL, id INTEGER NOT NULL, revision INTEGER NOT NULL, content TEXT, PRIMARY KEY(category,id))');
   for (const row of conn.prepare('SELECT * FROM gallery_edits ORDER BY rowid').all()) {

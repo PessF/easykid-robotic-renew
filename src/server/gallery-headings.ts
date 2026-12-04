@@ -1,4 +1,4 @@
-import { db } from './admin-store.mjs';
+import { db, hasPublishedStore } from './admin-store.mjs';
 import type { Category } from './gallery';
 
 export interface Heading {key:Category; th:string; en:string; title:string; hex:string; revision:number}
@@ -10,6 +10,7 @@ const defaults: Heading[] = [
   {key:'rewards',th:'รางวัล',en:'Achievements',title:'ACHIEVEMENTS',hex:'#e4b82a',revision:0},
 ];
 export function readHeadings():Heading[] {
+  if (!hasPublishedStore()) return defaults;
   const conn = db();
   conn.exec('CREATE TABLE IF NOT EXISTS gallery_headings(category TEXT PRIMARY KEY, th TEXT, en TEXT, title TEXT, revision INTEGER NOT NULL)');
   const query = conn.prepare('SELECT th,en,title,revision FROM gallery_headings WHERE category=?');

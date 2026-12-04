@@ -1,11 +1,16 @@
 import { readHeadings } from '@/src/server/gallery-headings';
 import { cookies } from 'next/headers';
-import { activeUser } from '@/src/server/admin-store.mjs';
+import { activeUser, localAdminEnabled } from '@/src/server/admin-store.mjs';
 import { signIn, signOut } from './actions';
 import GalleryEditor from './gallery-editor';
 import { readCatalog } from '@/src/server/gallery';
 
 export default async function Admin({searchParams}: {searchParams: Promise<{error?: string}>}) {
+  if (!localAdminEnabled) return <main className="mx-auto max-w-xl p-8">
+    <h1 className="text-xl font-bold">ระบบจัดการสื่อ</h1>
+    <p className="my-4">เว็บไซต์บน Vercel แสดงเนื้อหาที่มากับโปรเจกต์ การแก้ไขสื่อต้องใช้ระบบผู้ดูแลบนโฮสต์ที่มีพื้นที่จัดเก็บถาวร</p>
+    <a href="/" className="underline">กลับหน้าแรก</a>
+  </main>;
   const name = activeUser((await cookies()).get('ek_session')?.value);
   const {error} = await searchParams;
   return <main className="min-h-screen bg-slate-50 px-5 py-16 text-slate-900">
