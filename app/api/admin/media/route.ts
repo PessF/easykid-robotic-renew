@@ -2,7 +2,7 @@ import { cookies } from 'next/headers';
 import { randomUUID } from 'node:crypto';
 import { open, rename, rm } from 'node:fs/promises';
 import path from 'node:path';
-import { activeUser, db, uploadDir } from '@/src/server/admin-store.mjs';
+import { activeUser, db, localAdminEnabled, uploadDir } from '@/src/server/admin-store.mjs';
 
 function extension(bytes: Buffer, video: boolean) {
   if (video) return bytes.toString('ascii', 4, 8) === 'ftyp' && /^(isom|iso[2-9]|mp4[12]|avc1|M4V )$/.test(bytes.toString('ascii', 8, 12)) ? 'mp4' : null;
@@ -12,6 +12,7 @@ function extension(bytes: Buffer, video: boolean) {
   return null;
 }
 export async function POST(request: Request) {
+  if (!localAdminEnabled) return new Response(null, { status: 404 });
   const url = new URL(request.url);
   const origin = request.headers.get('origin');
   if (!origin || !URL.canParse(origin) || new URL(origin).host !== request.headers.get('host')) return new Response(null, {status:403});

@@ -6,7 +6,9 @@ import path from 'node:path';
 export const dataDir = path.resolve(process.env.EASYKIDS_DATA_DIR || '.easykids-data');
 export const uploadDir = path.join(dataDir, 'media');
 let database;
-export const localAdminEnabled = process.env.VERCEL !== '1';
+// Admin and uploaded media are paused for this release.
+// export const localAdminEnabled = process.env.VERCEL !== '1';
+export const localAdminEnabled = false;
 export function hasPublishedStore() {
   return localAdminEnabled && (Boolean(database) || existsSync(path.join(dataDir, 'admin.sqlite')));
 }
