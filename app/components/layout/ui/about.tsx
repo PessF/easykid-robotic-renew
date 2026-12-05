@@ -1,4 +1,6 @@
 "use client";
+
+import { useLanguage } from "@/app/components/language";
 import { motion, Variants } from "framer-motion";
 import Image from "next/image";
 import { Target, Lightbulb, Rocket, Trophy } from "lucide-react";
@@ -6,6 +8,7 @@ import { Target, Lightbulb, Rocket, Trophy } from "lucide-react";
 const HEX = "#e08754";
 
 export const About = () => {
+  const { t } = useLanguage();
   const logos = [
     { src: "/pictures/sup/arduino-logo.png", alt: "Arduino" },
     { src: "/pictures/sup/microbit-logo.png", alt: "micro:bit" },
@@ -60,7 +63,7 @@ export const About = () => {
             transition={{ repeat: Infinity, duration: 3, ease: "easeInOut" }}
             className="w-full h-full flex items-center justify-center backdrop-blur-sm rounded-3xl"
           >
-            <Image src="/pictures/robo2.png" alt="Robot" fill className="object-contain" />
+            <Image src="/pictures/robo2.png" alt={t("Robot")} fill className="object-contain" />
           </motion.div>
         </motion.div>
 
@@ -76,7 +79,7 @@ export const About = () => {
             transition={{ repeat: Infinity, duration: 3, ease: "easeInOut", delay: 1.5 }}
             className="w-full h-full flex items-center justify-center backdrop-blur-sm rounded-3xl scale-x-[-1]"
           >
-            <Image src="/pictures/robo1.png" alt="Robot" fill className="object-contain" />
+            <Image src="/pictures/robo1.png" alt={t("Robot")} fill className="object-contain" />
           </motion.div>
         </motion.div>
       </div>
@@ -92,8 +95,8 @@ export const About = () => {
           {/* Title */}
           <motion.div variants={itemVariants} className="text-center space-y-4">
             <h2 className="text-2xl md:text-5xl lg:text-6xl font-extrabold text-gray-800 leading-tight">
-              ศูนย์การเรียนรู้การเขียนโปรแกรม <br />
-              <span style={{ color: HEX }}>และนวัตกรรมหุ่นยนต์</span>
+              {t("ศูนย์การเรียนรู้การเขียนโปรแกรม")} <br />
+              <span style={{ color: HEX }}>{t("และนวัตกรรมหุ่นยนต์")}</span>
             </h2>
             <p className="text-xl md:text-2xl lg:text-3xl font-semibold tracking-wide" style={{ color: HEX }}>
               EasyKids Robotics
@@ -106,14 +109,10 @@ export const About = () => {
             <motion.div variants={itemVariants} className="space-y-6">
               <div className="space-y-4 text-gray-700">
                 <p className="text-lg leading-relaxed">
-                  EasyKids Robotics ก่อตั้งขึ้นเมื่อปี 2556
-                  โดยมุ่งมั่นที่ต้องการส่งต่อประสบการณ์การแข่งขันหุ่นยนต์ระดับนานาชาติ
-                  สู่แนวทางการเรียนรู้ที่จับต้องได้จริง
+                  {t("EasyKids Robotics ก่อตั้งขึ้นเมื่อปี 2556 โดยมุ่งมั่นที่ต้องการส่งต่อประสบการณ์การแข่งขันหุ่นยนต์ระดับนานาชาติ สู่แนวทางการเรียนรู้ที่จับต้องได้จริง")}
                 </p>
                 <p className="text-lg leading-relaxed">
-                  เจตจำนงของเราไม่ใช่เพียงแค่การสอนเขียนโปรแกรม
-                  แต่คือการสร้างพื้นที่ให้เด็กๆ
-                  ได้ปลดปล่อยจินตนาการผ่านการสร้างสรรค์นวัตกรรม
+                  {t("เจตจำนงของเราไม่ใช่เพียงแค่การสอนเขียนโปรแกรม แต่คือการสร้างพื้นที่ให้เด็กๆ ได้ปลดปล่อยจินตนาการผ่านการสร้างสรรค์นวัตกรรม")}
                 </p>
               </div>
 
@@ -123,8 +122,7 @@ export const About = () => {
                 style={{ backgroundColor: `${HEX}12`, borderColor: `${HEX}40` }}
               >
                 <p className="italic text-lg font-medium" style={{ color: HEX }}>
-                   เรียนสนุก เข้าใจง่าย ได้ประสบการณ์ เน้นการลงมือทำ ทดลอง
-                  และแก้ไขปัญหาด้วยตัวเอง
+                   {t("เรียนสนุก เข้าใจง่าย ได้ประสบการณ์ เน้นการลงมือทำ ทดลอง และแก้ไขปัญหาด้วยตัวเอง")}
                 </p>
               </div>
             </motion.div>
@@ -133,15 +131,14 @@ export const About = () => {
             <motion.div variants={itemVariants} className="space-y-6">
               <div className="space-y-4 text-gray-700">
                 <p className="text-lg leading-relaxed">
-                  เราเชื่อมั่นในพลังของการ{" "}
+                  {t("เราเชื่อมั่นในพลังของการ")}{" "}
                   <span className="font-semibold" style={{ color: HEX }}>
-                    เรียนรู้ผ่านการลงมือทำ
+                    {t("เรียนรู้ผ่านการลงมือทำ")}
                   </span>{" "}
-                  (Learning by Doing)
-                  โดยมุ่งเน้นการฝึกให้เด็กเผชิญหน้าและแก้ปัญหาด้วยตัวเอง
+                  {t("(Learning by Doing) โดยมุ่งเน้นการฝึกให้เด็กเผชิญหน้าและแก้ปัญหาด้วยตัวเอง")}
                 </p>
                 <p className="text-lg leading-relaxed">
-                  ทักษะการคิดอย่างเป็นระบบและการไม่ย่อท้อต่ออุปสรรคจะเป็นเข็มทิศสำคัญที่ช่วยให้พวกเขาประสบความสำเร็จในอนาคต
+                  {t("ทักษะการคิดอย่างเป็นระบบและการไม่ย่อท้อต่ออุปสรรคจะเป็นเข็มทิศสำคัญที่ช่วยให้พวกเขาประสบความสำเร็จในอนาคต")}
                 </p>
               </div>
 
@@ -162,7 +159,7 @@ export const About = () => {
                     className="flex items-center gap-3 text-gray-600"
                   >
                     {feature.icon}
-                    <span className="text-lg">{feature.text}</span>
+                    <span className="text-lg">{t(feature.text)}</span>
                   </motion.div>
                 ))}
               </div>
@@ -179,7 +176,7 @@ export const About = () => {
           {/* Partners Logo Section */}
           <motion.div variants={itemVariants} className="space-y-8">
             <h3 className="text-2xl font-bold text-gray-800 text-center">
-              พัฒนาเด็กด้วยเพลตฟอร์มชั้นนำของโลกด้านหุ่นยนต์และการเขียนโปรแกรม
+              {t("พัฒนาเด็กด้วยเพลตฟอร์มชั้นนำของโลกด้านหุ่นยนต์และการเขียนโปรแกรม")}
             </h3>
 
             <div className="relative overflow-hidden">

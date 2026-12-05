@@ -1,4 +1,6 @@
 "use client";
+
+import { useLanguage } from "@/app/components/language";
 import { motion } from "framer-motion";
 import Image from "next/image";
 import { Calendar, MapPin, Award } from "lucide-react";
@@ -24,6 +26,7 @@ interface Props {
 }
 
 export function AchievementsTab({ onOpen, visibleRewards, hasMoreRewards, loadMoreRewards, remaining }: Props) {
+  const { t } = useLanguage();
   return (
     <>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -38,28 +41,28 @@ export function AchievementsTab({ onOpen, visibleRewards, hasMoreRewards, loadMo
             transition={{ duration: 0.35, delay: idx * 0.04 }}
           >
             <div className="relative aspect-[4/3] overflow-hidden">
-              <Image src={item.thumbnail} alt={item.title} fill className="object-cover group-hover:scale-105 transition-transform duration-500" />
+              <Image src={item.thumbnail} alt={t(item.title)} fill className="object-cover group-hover:scale-105 transition-transform duration-500" />
               <div className="absolute inset-0 bg-linear-to-t from-black/50 to-transparent" />
               {item.date && (
                 <div className="absolute top-3 right-3 flex items-center gap-1 bg-black/50 backdrop-blur-sm text-white text-xs font-semibold px-2.5 py-1 rounded-full">
-                  <Calendar size={11} /> {item.date}
+                  <Calendar size={11} /> {t(item.date)}
                 </div>
               )}
               {item.location && (
                 <div className="absolute bottom-3 left-3 flex items-center gap-1 bg-black/50 backdrop-blur-sm text-white text-xs px-2.5 py-1 rounded-full">
-                  <MapPin size={11} /> {item.location}
+                  <MapPin size={11} /> {t(item.location)}
                 </div>
               )}
             </div>
             <div className="p-5">
-              <h3 className="text-base font-black text-gray-900 leading-snug mb-1 group-hover:text-amber-600 transition-colors duration-200">{item.title}</h3>
-              {item.text && <p className="text-gray-500 text-xs leading-relaxed mb-3">{item.text}</p>}
+              <h3 className="text-base font-black text-gray-900 leading-snug mb-1 group-hover:text-amber-600 transition-colors duration-200">{t(item.title)}</h3>
+              {item.text && <p className="text-gray-500 text-xs leading-relaxed mb-3">{t(item.text)}</p>}
               {(item.awardTitle || item.winners?.some(name => name.trim())) && (
                 <div className="flex items-start gap-2 bg-amber-50 border border-amber-200 rounded-xl px-3 py-2.5">
                   <Award size={15} className="text-amber-500 mt-0.5 shrink-0" />
                   <div>
-                    <p className="text-amber-700 font-bold text-xs">{item.awardTitle}</p>
-                    {item.winners && <p className="text-amber-600 text-xs mt-0.5 leading-relaxed">{item.winners.join(' · ')}</p>}
+                    <p className="text-amber-700 font-bold text-xs">{t(item.awardTitle)}</p>
+                    {item.winners && <p className="text-amber-600 text-xs mt-0.5 leading-relaxed">{item.winners.map(name => t(name)).join(' · ')}</p>}
                   </div>
                 </div>
               )}
@@ -75,7 +78,7 @@ export function AchievementsTab({ onOpen, visibleRewards, hasMoreRewards, loadMo
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
           >
-            โหลดเพิ่มอีก {remaining} รายการ
+            {t("โหลดเพิ่มอีก")} {remaining} {t("รายการ")}
           </motion.button>
         </div>
       )}

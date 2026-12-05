@@ -1,4 +1,6 @@
 "use client";
+
+import { useLanguage } from "@/app/components/language";
 import { motion } from "framer-motion";
 import Image from "next/image";
 import { Calendar, MapPin, Award } from "lucide-react";
@@ -30,6 +32,7 @@ interface Props {
 }
 
 export function ActivitiesTab({ events, onOpen }: Props) {
+  const { t } = useLanguage();
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
       {events.map((item, idx) => (
@@ -43,28 +46,28 @@ export function ActivitiesTab({ events, onOpen }: Props) {
           transition={{ duration: 0.35, delay: idx * 0.04 }}
         >
           <div className="relative aspect-[4/3] overflow-hidden">
-            <Image src={item.thumbnail} alt={item.title} fill className="object-cover group-hover:scale-105 transition-transform duration-500" />
+            <Image src={item.thumbnail} alt={t(item.title)} fill className="object-cover group-hover:scale-105 transition-transform duration-500" />
             <div className="absolute inset-0 bg-linear-to-t from-black/50 to-transparent" />
             {item.date && (
               <div className="absolute top-3 right-3 flex items-center gap-1 bg-black/50 backdrop-blur-sm text-white text-xs font-semibold px-2.5 py-1 rounded-full">
-                <Calendar size={11} /> {item.date}
+                <Calendar size={11} /> {t(item.date)}
               </div>
             )}
             {item.location && (
               <div className="absolute bottom-3 left-3 flex items-center gap-1 bg-black/50 backdrop-blur-sm text-white text-xs px-2.5 py-1 rounded-full">
-                <MapPin size={11} /> {item.location}
+                <MapPin size={11} /> {t(item.location)}
               </div>
             )}
           </div>
           <div className="p-5">
-            <h3 className="text-base font-black text-gray-900 leading-snug mb-1 group-hover:text-amber-600 transition-colors duration-200">{item.title}</h3>
-            {item.text && <p className="text-gray-500 text-xs leading-relaxed mb-3">{item.text}</p>}
+            <h3 className="text-base font-black text-gray-900 leading-snug mb-1 group-hover:text-amber-600 transition-colors duration-200">{t(item.title)}</h3>
+            {item.text && <p className="text-gray-500 text-xs leading-relaxed mb-3">{t(item.text)}</p>}
             {(item.awardTitle || item.winners?.some(name => name.trim())) && (
               <div className="flex items-start gap-2 bg-amber-50 border border-amber-200 rounded-xl px-3 py-2.5 mb-3">
                 <Award size={15} className="text-amber-500 mt-0.5 shrink-0" />
                 <div>
-                  <p className="text-amber-700 font-bold text-xs">{item.awardTitle}</p>
-                  {item.winners && <p className="text-amber-600 text-xs mt-0.5 leading-relaxed">{item.winners.join(' · ')}</p>}
+                  <p className="text-amber-700 font-bold text-xs">{t(item.awardTitle)}</p>
+                  {item.winners && <p className="text-amber-600 text-xs mt-0.5 leading-relaxed">{item.winners.map(name => t(name)).join(' · ')}</p>}
                 </div>
               </div>
             )}
@@ -74,8 +77,8 @@ export function ActivitiesTab({ events, onOpen }: Props) {
                   <div key={sub.id} className="flex items-start gap-2">
                     <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-amber-400 shrink-0" />
                     <div>
-                      <p className="text-xs font-semibold text-gray-700">{sub.title}</p>
-                      {sub.description && <p className="text-xs text-gray-400 mt-0.5">{sub.description}</p>}
+                      <p className="text-xs font-semibold text-gray-700">{t(sub.title)}</p>
+                      {sub.description && <p className="text-xs text-gray-400 mt-0.5">{t(sub.description)}</p>}
                     </div>
                   </div>
                 ))}
@@ -85,7 +88,7 @@ export function ActivitiesTab({ events, onOpen }: Props) {
         </motion.div>
       ))}
       {events.length === 0 && (
-        <p className="col-span-3 text-center text-gray-400 py-16 text-sm">กำลังเพิ่มข้อมูลกิจกรรม — Coming Soon</p>
+        <p className="col-span-3 text-center text-gray-400 py-16 text-sm">{t("กำลังเพิ่มข้อมูลกิจกรรม — Coming Soon")}</p>
       )}
     </div>
   );

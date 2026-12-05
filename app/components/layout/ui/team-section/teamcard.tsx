@@ -1,4 +1,6 @@
 "use client";
+
+import { useLanguage } from "@/app/components/language";
 import Image from "next/image";
 import { motion } from "framer-motion";
 
@@ -12,6 +14,7 @@ interface TeamMember {
 }
 
 export const TeamMemberCard = ({ member }: { member: TeamMember }) => {
+  const { t } = useLanguage();
   const nicknameColor = member.color || "text-blue-500";
   const isSmall = member.size === "sm";
 
@@ -54,7 +57,7 @@ export const TeamMemberCard = ({ member }: { member: TeamMember }) => {
       >
         <Image
           src={member.image}
-          alt={`${member.nickname} - ${member.fullName}`}
+          alt={`${member.nickname} - ${t(member.fullName)}`}
           fill
           className="object-cover transition-transform duration-500 group-hover:scale-110"
         />
@@ -70,7 +73,7 @@ export const TeamMemberCard = ({ member }: { member: TeamMember }) => {
         <p
           className={`font-light text-gray-700 dark:text-gray-200 mb-3 ${isSmall ? "text-sm" : "text-lg"} tracking-wide`}
         >
-          {member.fullName}
+          {t(member.fullName)}
         </p>
 
         {/* 4. ประวัติการศึกษา */}
@@ -84,7 +87,7 @@ export const TeamMemberCard = ({ member }: { member: TeamMember }) => {
           >
             {member.qualifications.map((qual, idx) => (
               <p key={idx} className="leading-relaxed">
-                {qual}
+                {t(qual)}
               </p>
             ))}
           </motion.div>

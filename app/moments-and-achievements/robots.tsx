@@ -1,4 +1,6 @@
 "use client";
+
+import { useLanguage } from "@/app/components/language";
 import { motion } from "framer-motion";
 import Image from "next/image";
 
@@ -8,6 +10,7 @@ interface Props {
 }
 
 export function RobotsTab({ images, setSelectedImage }: Props) {
+  const { t } = useLanguage();
   return (
     <div className="max-w-4xl mx-auto space-y-3">
       <div className="grid grid-cols-2 gap-3">
@@ -20,7 +23,7 @@ export function RobotsTab({ images, setSelectedImage }: Props) {
             transition={{ duration: 0.35, delay: i * 0.06 }}
             onClick={() => setSelectedImage(src)}
           >
-            <Image src={src} alt={`robot-${i}`} fill className="object-cover group-hover:scale-105 transition-transform duration-500" />
+            <Image src={src} alt={`${t("Robot photo")} ${i}`} fill className="object-cover group-hover:scale-105 transition-transform duration-500" />
             <div className="absolute inset-0 bg-black/10 group-hover:bg-black/0 transition-colors duration-300" />
           </motion.div>
         ))}
@@ -35,7 +38,7 @@ export function RobotsTab({ images, setSelectedImage }: Props) {
             transition={{ duration: 0.25, delay: i * 0.02 }}
             onClick={() => setSelectedImage(src)}
           >
-            <Image src={src} alt={`robot-${i + 4}`} fill className="object-cover group-hover:scale-110 transition-transform duration-500" />
+            <Image src={src} alt={`${t("Robot photo")} ${i + 4}`} fill className="object-cover group-hover:scale-110 transition-transform duration-500" />
             <div className="absolute inset-0 bg-black/10 group-hover:bg-black/0 transition-colors duration-300" />
           </motion.div>
         ))}

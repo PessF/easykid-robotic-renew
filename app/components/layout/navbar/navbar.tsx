@@ -1,5 +1,7 @@
 "use client";
 
+import { useLanguage } from "@/app/components/language";
+
 import { LogoEs } from "@/app/components/layout/navbar/logo";
 import { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence, Variants } from "framer-motion";
@@ -30,6 +32,7 @@ const momentSubItems = [
 ];
 
 export const Navbar = () => {
+  const { locale, t } = useLanguage();
   const [isOpen, setIsOpen] = useState(false);
   const [courseDropdownOpen, setCourseDropdownOpen] = useState(false);
   const [momentDropdownOpen, setMomentDropdownOpen] = useState(false);
@@ -53,8 +56,8 @@ export const Navbar = () => {
       setActiveSection("Achievements & Activities");
       return;
     }
-    if (pathname.startsWith("/course/")) {
-      setActiveSection("Courses");
+    if (pathname.startsWith("/course/") || pathname.startsWith("/services/")) {
+      setActiveSection(pathname.startsWith("/services/") ? "Service" : "Courses");
       return;
     }
     if (pathname !== "/") return;
@@ -63,6 +66,7 @@ export const Navbar = () => {
     const sectionMap: Record<string, string> = {
       home: "Home",
       courses: "Courses",
+      services: "Service",
       team: "Our Team",
       contact: "Contact",
     };
@@ -125,8 +129,8 @@ export const Navbar = () => {
 
   const menuItems: MenuItem[] = [
     { name: "Home", nameTh: "หน้าหลัก", href: "#home", color: "#c87df5" },
-    { name: "Competition", nameTh: "การแข่งขัน", href: "https://competition.easykidsrobotics.com/", color: "#878cf6", isExternal: true },
-    { name: "Courses", nameTh: "คอร์สเรียน", href: "#courses", color: "#6eb7e5" },
+    { name: "Courses", nameTh: "คอร์สเรียน", href: "#courses", color: "#878cf6" },
+    { name: "Service", nameTh: "บริการ", href: "#services", color: "#6eb7e5" },
     { name: "Tutorials", nameTh: "คู่มือการใช้งาน", href: "https://resources.easykidsrobotics.com/", color: "#78bcaa", isExternal: true },
     { name: "Our Team", nameTh: "ทีมงาน", href: "#team", color: "#e4b82a" },
     { name: "Achievements & Activities", nameTh: "ผลงานและกิจกรรม", href: "/moments-and-achievements", color: "#e08754", isExternal: true },
@@ -157,11 +161,11 @@ export const Navbar = () => {
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 bg-black/70 backdrop-blur-md border-b border-white/10" onMouseLeave={() => setHoveredItem(null)}>
       <div className="w-full px-4 lg:px-6">
-        <div className="flex justify-between h-20 md:h-24 items-center">
+        <div className="flex justify-between h-20 min-[1120px]:h-24 items-center">
           <LogoEs />
 
           {/* ===== Desktop Menu ===== */}
-          <div className="hidden md:flex items-center space-x-0 lg:space-x-2">
+          <div className="hidden min-[1120px]:flex items-center space-x-0 xl:space-x-2">
             {menuItems.map((item) => {
               const isActive = activeSection === item.name;
               const isHovered = hoveredItem === item.name;
@@ -172,13 +176,20 @@ export const Navbar = () => {
                   <button
                     key={item.name}
                     ref={coursesButtonRef}
+                    aria-expanded={courseDropdownOpen}
+                    onKeyDown={e => {
+                      if (e.key === "ArrowDown") {
+                        e.preventDefault();
+                        handleCoursesEnter();
+                        requestAnimationFrame(() => document.querySelector<HTMLAnchorElement>("#course-links a")?.focus());
+                      }
+                    }}
                     onClick={() => handleNavigation(item)}
                     onMouseEnter={() => { handleCoursesEnter(); setHoveredItem(item.name); }}
                     onMouseLeave={() => { handleCoursesLeave(); }}
-                    className="relative px-3 lg:px-4 py-2 rounded-md whitespace-nowrap flex flex-col items-center"
+                    className="relative px-2 xl:px-4 py-2 rounded-md whitespace-nowrap flex flex-col items-center"
                   >
-                    <span style={{ color: item.color }} className="text-sm lg:text-base font-black tracking-wide leading-tight">{item.name}</span>
-                    <span style={{ color: item.color }} className="text-xs leading-tight opacity-80">{item.nameTh}</span>
+                    <span style={{ color: item.color }} className="text-sm xl:text-base font-black tracking-wide leading-tight">{locale === "th" ? item.nameTh : item.name}</span>
                     {showBar && (
                       <div className="absolute bottom-0 left-2 right-2 h-0.5 rounded-full" style={{ backgroundColor: item.color, opacity: isActive ? 1 : 0.5 }} />
                     )}
@@ -194,10 +205,9 @@ export const Navbar = () => {
                     onClick={() => handleNavigation(item)}
                     onMouseEnter={() => { handleMomentEnter(); setHoveredItem(item.name); }}
                     onMouseLeave={() => { handleMomentLeave(); }}
-                    className="relative px-3 lg:px-4 py-2 rounded-md whitespace-nowrap flex flex-col items-center"
+                    className="relative px-2 xl:px-4 py-2 rounded-md whitespace-nowrap flex flex-col items-center"
                   >
-                    <span style={{ color: item.color }} className="text-sm lg:text-base font-black tracking-wide leading-tight">{item.name}</span>
-                    <span style={{ color: item.color }} className="text-xs leading-tight opacity-80">{item.nameTh}</span>
+                    <span style={{ color: item.color }} className="text-sm xl:text-base font-black tracking-wide leading-tight">{locale === "th" ? item.nameTh : item.name}</span>
                     {showBar && (
                       <div className="absolute bottom-0 left-2 right-2 h-0.5 rounded-full" style={{ backgroundColor: item.color, opacity: isActive ? 1 : 0.5 }} />
                     )}
@@ -210,10 +220,9 @@ export const Navbar = () => {
                   key={item.name}
                   onClick={() => handleNavigation(item)}
                   onMouseEnter={() => setHoveredItem(item.name)}
-                  className="relative px-3 lg:px-4 py-2 rounded-md whitespace-nowrap flex flex-col items-center"
+                  className="relative px-2 xl:px-4 py-2 rounded-md whitespace-nowrap flex flex-col items-center"
                 >
-                  <span style={{ color: item.color }} className="text-sm lg:text-base font-black tracking-wide leading-tight">{item.name}</span>
-                  <span style={{ color: item.color }} className="text-xs leading-tight opacity-80">{item.nameTh}</span>
+                  <span style={{ color: item.color }} className="text-sm xl:text-base font-black tracking-wide leading-tight">{locale === "th" ? item.nameTh : item.name}</span>
                   {showBar && (
                     <div className="absolute bottom-0 left-2 right-2 h-0.5 rounded-full" style={{ backgroundColor: item.color, opacity: isActive ? 1 : 0.5 }} />
                   )}
@@ -223,12 +232,12 @@ export const Navbar = () => {
           </div>
 
           {/* ===== Mobile Menu Toggle ===== */}
-          <div className="md:hidden">
+          <div className="min-[1120px]:hidden">
             <button
               onClick={() => setIsOpen(!isOpen)}
               className="relative inline-flex items-center justify-center p-2 rounded-md text-gray-300 hover:text-white hover:bg-white/10 transition-all duration-200"
               aria-expanded={isOpen}
-              aria-label={isOpen ? "Close menu" : "Open menu"}
+              aria-label={t(isOpen ? "Close menu" : "Open menu")}
             >
               <motion.svg
                 className="w-6 h-6"
@@ -259,16 +268,21 @@ export const Navbar = () => {
             transition={{ duration: 0.15 }}
             onMouseEnter={() => { if (courseCloseTimer.current) clearTimeout(courseCloseTimer.current); setCourseDropdownOpen(true); setHoveredItem("Courses"); }}
             onMouseLeave={handleCoursesLeave}
-            className="hidden md:block fixed top-20 md:top-24 rounded-b-xl border-x border-b border-white/10 overflow-hidden min-w-[240px]"
+            className="hidden min-[1120px]:block fixed top-20 min-[1120px]:top-24 rounded-b-xl border-x border-b border-white/10 overflow-hidden min-w-[240px]"
+            id="course-links"
+            onKeyDown={e => {
+              if (e.key === "Escape") { setCourseDropdownOpen(false); coursesButtonRef.current?.focus(); }
+            }}
+            onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) setCourseDropdownOpen(false); }}
             style={{ left: courseDropdownLeft }}
           >
             {courseSubItems.map((sub, i) => (
               <Link key={i} href={sub.href}>
                 <div className="relative px-5 py-3 bg-black/70 backdrop-blur-md cursor-pointer group">
                   <div className="absolute bottom-0 left-0 right-0 h-0.5 opacity-0 group-hover:opacity-100 transition-opacity" style={{ backgroundColor: sub.color }} />
-                  <p className="text-xs text-white/50 font-medium tracking-wide">CODING & ROBOTICS COURSE</p>
+                  <p className="text-xs text-white/50 font-medium tracking-wide">{t("CODING & ROBOTICS COURSE")}</p>
                   <p style={{ color: sub.color }} className="font-black text-sm tracking-wide">
-                    {sub.label} : {sub.age}
+                    {sub.label} : {t(sub.age)}
                   </p>
                 </div>
               </Link>
@@ -287,17 +301,16 @@ export const Navbar = () => {
             transition={{ duration: 0.15 }}
             onMouseEnter={() => { if (momentCloseTimer.current) clearTimeout(momentCloseTimer.current); setMomentDropdownOpen(true); setHoveredItem("Achievements & Activities"); }}
             onMouseLeave={handleMomentLeave}
-            className="hidden md:block fixed top-20 md:top-24 rounded-b-xl border-x border-b border-white/10 overflow-hidden min-w-[240px]"
+            className="hidden min-[1120px]:block fixed top-20 min-[1120px]:top-24 rounded-b-xl border-x border-b border-white/10 overflow-hidden min-w-[240px]"
             style={{ left: momentDropdownLeft }}
           >
             {momentSubItems.map((sub, i) => (
               <Link key={i} href={sub.href}>
                 <div className="relative px-5 py-3 bg-black/70 backdrop-blur-md cursor-pointer group">
                   <div className="absolute bottom-0 left-0 right-0 h-0.5 opacity-0 group-hover:opacity-100 transition-opacity" style={{ backgroundColor: sub.color }} />
-                  <p className="text-xs text-white/50 font-medium tracking-wide">ACHIEVEMENTS & ACTIVITIES</p>
+                  <p className="text-xs text-white/50 font-medium tracking-wide">{t("ACHIEVEMENTS & ACTIVITIES")}</p>
                   <p style={{ color: sub.color }} className="font-black text-sm tracking-wide">
-                    {sub.label}
-                    <span className="font-normal text-white/50 ml-1 text-xs">· {sub.labelTh}</span>
+                    {locale === "th" ? sub.labelTh : sub.label}
                   </p>
                 </div>
               </Link>
@@ -310,7 +323,7 @@ export const Navbar = () => {
       <AnimatePresence>
         {isOpen && (
           <motion.div
-            className="md:hidden bg-black/90 backdrop-blur-md border-b border-white/10 shadow-lg absolute top-full left-0 right-0 overflow-y-auto overscroll-contain max-h-[calc(100vh-5rem)]"
+            className="min-[1120px]:hidden bg-black/90 backdrop-blur-md border-b border-white/10 shadow-lg absolute top-full left-0 right-0 overflow-y-auto overscroll-contain max-h-[calc(100vh-5rem)]"
             variants={dropdownVariants}
             initial="hidden"
             animate="show"
@@ -322,11 +335,11 @@ export const Navbar = () => {
                   {item.name === "Courses" ? (
                     <div>
                       <button
+                        aria-expanded={mobileCoursesOpen}
                         onClick={() => setMobileCoursesOpen(!mobileCoursesOpen)}
                         className="block px-4 py-3 rounded-md w-full text-left"
                       >
-                        <span style={{ color: item.color }} className="font-black text-sm tracking-wide block">{item.name}</span>
-                        <span style={{ color: item.color }} className="text-xs opacity-80">{item.nameTh}</span>
+                        <span style={{ color: item.color }} className="font-black text-sm tracking-wide block">{locale === "th" ? item.nameTh : item.name}</span>
                       </button>
                       <AnimatePresence>
                         {mobileCoursesOpen && (
@@ -340,8 +353,8 @@ export const Navbar = () => {
                             {courseSubItems.map((sub, i) => (
                               <Link key={i} href={sub.href} onClick={() => setIsOpen(false)}>
                                 <div className="px-3 py-2">
-                                  <p className="text-xs text-white/40">CODING & ROBOTICS COURSE</p>
-                                  <p style={{ color: sub.color }} className="font-black text-sm">{sub.label} : {sub.age}</p>
+                                  <p className="text-xs text-white/40">{t("CODING & ROBOTICS COURSE")}</p>
+                                  <p style={{ color: sub.color }} className="font-black text-sm">{sub.label} : {t(sub.age)}</p>
                                 </div>
                               </Link>
                             ))}
@@ -355,8 +368,7 @@ export const Navbar = () => {
                         onClick={() => setMobileMomentOpen(!mobileMomentOpen)}
                         className="block px-4 py-3 rounded-md w-full text-left"
                       >
-                        <span style={{ color: item.color }} className="font-black text-sm tracking-wide block">{item.name}</span>
-                        <span style={{ color: item.color }} className="text-xs opacity-80">{item.nameTh}</span>
+                        <span style={{ color: item.color }} className="font-black text-sm tracking-wide block">{locale === "th" ? item.nameTh : item.name}</span>
                       </button>
                       <AnimatePresence>
                         {mobileMomentOpen && (
@@ -370,8 +382,8 @@ export const Navbar = () => {
                             {momentSubItems.map((sub, i) => (
                               <Link key={i} href={sub.href} onClick={() => setIsOpen(false)}>
                                 <div className="px-3 py-2">
-                                  <p className="text-xs text-white/40">ACHIEVEMENTS & ACTIVITIES</p>
-                                  <p style={{ color: sub.color }} className="font-black text-sm">{sub.label} · {sub.labelTh}</p>
+                                  <p className="text-xs text-white/40">{t("ACHIEVEMENTS & ACTIVITIES")}</p>
+                                  <p style={{ color: sub.color }} className="font-black text-sm">{locale === "th" ? sub.labelTh : sub.label}</p>
                                 </div>
                               </Link>
                             ))}
@@ -384,8 +396,7 @@ export const Navbar = () => {
                       onClick={(e) => { e.preventDefault(); handleNavigation(item); }}
                       className="block px-4 py-3 rounded-md w-full text-left"
                     >
-                      <span style={{ color: item.color }} className="font-black text-sm tracking-wide block">{item.name}</span>
-                      <span style={{ color: item.color }} className="text-xs opacity-80">{item.nameTh}</span>
+                      <span style={{ color: item.color }} className="font-black text-sm tracking-wide block">{locale === "th" ? item.nameTh : item.name}</span>
                     </button>
                   )}
                 </motion.div>

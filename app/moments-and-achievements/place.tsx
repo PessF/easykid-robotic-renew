@@ -1,4 +1,6 @@
 "use client";
+
+import { useLanguage } from "@/app/components/language";
 import { motion } from "framer-motion";
 import Image from "next/image";
 
@@ -8,6 +10,7 @@ interface Props {
 }
 
 export function PlaceTab({ images, setSelectedImage }: Props) {
+  const { t } = useLanguage();
   const [hero, ...rest] = images;
   return (
     <div className="max-w-4xl mx-auto space-y-3">
@@ -19,7 +22,7 @@ export function PlaceTab({ images, setSelectedImage }: Props) {
           transition={{ duration: 0.4 }}
           onClick={() => setSelectedImage(hero)}
         >
-          <Image src={hero} alt="station-0" fill className="object-cover group-hover:scale-105 transition-transform duration-500" />
+          <Image src={hero} alt={t("Learning space")} fill className="object-cover group-hover:scale-105 transition-transform duration-500" />
           <div className="absolute inset-0 bg-black/10 group-hover:bg-black/0 transition-colors duration-300" />
         </motion.div>
       )}
@@ -33,7 +36,7 @@ export function PlaceTab({ images, setSelectedImage }: Props) {
             transition={{ duration: 0.3, delay: i * 0.04 }}
             onClick={() => setSelectedImage(src)}
           >
-            <Image src={src} alt={`station-${i + 1}`} fill className="object-cover group-hover:scale-105 transition-transform duration-500" />
+            <Image src={src} alt={`${t("Learning space")} ${i + 1}`} fill className="object-cover group-hover:scale-105 transition-transform duration-500" />
             <div className="absolute inset-0 bg-black/10 group-hover:bg-black/0 transition-colors duration-300" />
           </motion.div>
         ))}

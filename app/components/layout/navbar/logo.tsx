@@ -1,9 +1,12 @@
 "use client";
 
+import { useLanguage } from "@/app/components/language";
+
 import Image from "next/image";
 import { smoothScrollTo } from "@/src/scroll";
 
 export const LogoEs = () => {
+  const { t } = useLanguage();
   return (
     <button
       onClick={() => smoothScrollTo("#home")}
@@ -11,7 +14,7 @@ export const LogoEs = () => {
     >
       <Image
         src="/pictures/logo_EasyKids_re3.png"
-        alt="Logo"
+        alt={t("Logo")}
         width={140}
         height={70}
         className="object-contain"

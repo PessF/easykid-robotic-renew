@@ -1,8 +1,11 @@
 "use client";
+
+import { useLanguage } from "@/app/components/language";
 import { motion, AnimatePresence } from "framer-motion";
 import { usePathname } from "next/navigation";
 
 export default function Template({ children }: { children: React.ReactNode }) {
+  const { t } = useLanguage();
   const pathname = usePathname();
 
   return (
@@ -38,7 +41,7 @@ export default function Template({ children }: { children: React.ReactNode }) {
             >
               <path d="M21 12a9 9 0 11-6.219-8.56" strokeLinecap="round" />
             </svg>
-            <span className="text-white text-xs font-bold tracking-widest uppercase">Loading</span>
+            <span className="text-white text-xs font-bold tracking-widest uppercase">{t("Loading")}</span>
           </motion.div>
         </motion.div>
         

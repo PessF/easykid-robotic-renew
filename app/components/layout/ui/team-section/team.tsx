@@ -1,4 +1,6 @@
 "use client";
+
+import { useLanguage } from "@/app/components/language";
 import { TeamMemberCard } from "./teamcard";
 
 const mentors = [
@@ -83,16 +85,17 @@ const assistants = [
 ];
 
 export const OurTeam = () => {
+  const { locale, t } = useLanguage();
   return (
     <section id="team" className="py-20 bg-gray-50 dark:bg-gray-900/50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center mb-16 space-y-3">
           <h1 className="text-5xl font-extrabold text-gray-800 dark:text-white mb-2 uppercase tracking-wide">
-            Our <span style={{ color: "#e4b82a" }}>Expert Team</span>
+            {locale === "th" ? "ทีม" : "Our "}<span style={{ color: "#e4b82a" }}>{locale === "th" ? "ครูผู้สอน" : "Expert Team"}</span>
           </h1>
           <p className="text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
-            ทีมครูผู้เชี่ยวชาญที่มีประสบการณ์และความมุ่งมั่น พร้อมดูแลและปลุกปั้นอัจฉริยะตัวน้อยของคุณในทุกก้าวของการเรียนรู้
+            {t("ทีมครูผู้เชี่ยวชาญที่มีประสบการณ์และความมุ่งมั่น พร้อมดูแลและปลุกปั้นอัจฉริยะตัวน้อยของคุณในทุกก้าวของการเรียนรู้")}
           </p>
         </div>
 
@@ -100,7 +103,7 @@ export const OurTeam = () => {
         <div className="mb-20 space-y-12">
           <div className="text-center">
             <h2 className="text-3xl font-bold text-gray-800 dark:text-white uppercase tracking-wider">
-              Our Mentors
+              {t("Our Mentors")}
             </h2>
             <div className="w-16 h-1 mx-auto rounded-full mt-2" style={{ backgroundColor: "#e4b82a" }} />
           </div>
@@ -115,7 +118,7 @@ export const OurTeam = () => {
         <div className="space-y-12">
           <div className="text-center">
             <h2 className="text-3xl font-bold text-gray-800 dark:text-white uppercase tracking-wider">
-              Assistants
+              {t("Assistants")}
             </h2>
             <div className="w-16 h-1 mx-auto rounded-full mt-2" style={{ backgroundColor: "#878cf6" }} />
           </div>

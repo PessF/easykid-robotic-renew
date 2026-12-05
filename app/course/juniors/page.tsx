@@ -1,5 +1,7 @@
 "use client";
 
+import { useLanguage } from "@/app/components/language";
+
 import { motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
@@ -7,6 +9,7 @@ import Link from "next/link";
 const HEX = "#78bcaa";
 
 export default function JuniorsCoursePage() {
+  const { t } = useLanguage();
   return (
     <div className="min-h-screen bg-white dark:bg-gray-950">
       {/* Back Button */}
@@ -18,7 +21,7 @@ export default function JuniorsCoursePage() {
             whileHover={{ x: -3 }}
             transition={{ duration: 0.2 }}
           >
-            ‹ กลับหน้าหลัก
+            {t("‹ กลับหน้าหลัก")}
           </motion.span>
         </Link>
       </div>
@@ -31,10 +34,10 @@ export default function JuniorsCoursePage() {
         transition={{ duration: 0.6 }}
       >
         <h1 className="text-3xl md:text-4xl font-bold text-gray-800 dark:text-white tracking-wide">
-          CODING & ROBOTICS COURSE
+          {t("CODING & ROBOTICS COURSE")}
         </h1>
         <h2 className="text-2xl md:text-3xl font-bold text-gray-800 dark:text-white mt-1">
-          <span style={{ color: HEX }}>JUNIORS</span> : Ages 8-12
+          <span style={{ color: HEX }}>JUNIORS</span> {t(": Ages 8-12")}
         </h2>
         <div className="mt-4 mx-auto w-16 h-1 rounded-full" style={{ backgroundColor: HEX }} />
       </motion.div>
@@ -47,39 +50,28 @@ export default function JuniorsCoursePage() {
         transition={{ duration: 0.6, delay: 0.2 }}
       >
         <p>
-          EasyKids Coding & Robotics for JUNIORS เหมาะสำหรับน้อง ๆ อายุ 8-12 ปี
-          โดยไม่จำเป็นต้องมีพื้นฐานมาก่อน
+          {t("EasyKids Coding & Robotics for JUNIORS เหมาะสำหรับน้อง ๆ อายุ 8-12 ปี โดยไม่จำเป็นต้องมีพื้นฐานมาก่อน")}
         </p>
         <p className="italic font-semibold text-gray-700 dark:text-gray-200">
-           เรียนสนุก เข้าใจง่าย ได้ประสบการณ์ เน้นการลงมือทำ ทดลอง และแก้ไขปัญหาด้วยตัวเอง
+           {t("เรียนสนุก เข้าใจง่าย ได้ประสบการณ์ เน้นการลงมือทำ ทดลอง และแก้ไขปัญหาด้วยตัวเอง")}
         </p>
         <p>
-          การเขียน Code อาจจะไม่สำเร็จในครั้งแรกที่เริ่มเขียน
-          ในแต่ละภารกิจน้อง ๆ ได้รับโจทย์ น้อง ๆ จะต้อง...
+          {t("การเขียน Code อาจจะไม่สำเร็จในครั้งแรกที่เริ่มเขียน ในแต่ละภารกิจน้อง ๆ ได้รับโจทย์ น้อง ๆ จะต้อง...")}
         </p>
         <p>
-          วิเคราะห์โจทย์ &gt;&gt; ลงมือเขียน Code &gt;&gt; ทดลอง &gt;&gt;
-          หาข้อผิดพลาด &gt;&gt; แก้ไขปัญหา &gt;&gt; ทดลองซ้ำ &gt;&gt;
-          ปรับแก้ไปเรื่อย ๆ จนภารกิจสำเร็จ
+          {t("วิเคราะห์โจทย์ >> ลงมือเขียน Code >> ทดลอง >> หาข้อผิดพลาด >> แก้ไขปัญหา >> ทดลองซ้ำ >> ปรับแก้ไปเรื่อย ๆ จนภารกิจสำเร็จ")}
         </p>
         <p>
-          ซึ่งกิจกรรมต่าง ๆ ของเราจะช่วยฝึกฝนน้อง ๆ ในเรื่องของ{" "}
-          <strong className="text-gray-800 dark:text-white">ความพยายามและความอดทน</strong>
+          {t("ซึ่งกิจกรรมต่าง ๆ ของเราจะช่วยฝึกฝนน้อง ๆ ในเรื่องของ")}{" "}
+          <strong className="text-gray-800 dark:text-white">{t("ความพยายามและความอดทน")}</strong>
         </p>
         <p>
-          การให้น้อง ๆ ได้เจอโจทย์และแก้ปัญหาบ่อย ๆ จะช่วยให้พวกเขาพัฒนาตัวเอง
-          เกิดความมั่นใจ ไม่กลัว และไม่หนีปัญหา น้อง ๆ จะสามารถแก้ปัญหาได้
-          รู้ที่มาที่ไปสาเหตุของปัญหา และค่อย ๆ หาวิธีแก้ หากวิธีนี้ไม่สำเร็จก็เปลี่ยนวิธีใหม่
-          ทักษะนี้สามารถประยุกต์ใช้กับชีวิตจริงของพวกเขาได้
-          ทำให้รู้สึกว่าทุกปัญหา มีทางออกเป็นการสร้างพื้นฐานการคิด
-          และจิตใจให้เข้มแข็ง มีความพยายามมากขึ้น ให้น้อง ๆ
-          พร้อมต่อยอดไปได้ในทุก ๆ เรื่อง ไม่ว่าการเข้าหาวิทยาลัย
-          การทำงานในอนาคต หรือทำอะไรก็ตามในชีวิตของพวกเขา
+          {t("การให้น้อง ๆ ได้เจอโจทย์และแก้ปัญหาบ่อย ๆ จะช่วยให้พวกเขาพัฒนาตัวเอง เกิดความมั่นใจ ไม่กลัว และไม่หนีปัญหา น้อง ๆ จะสามารถแก้ปัญหาได้ รู้ที่มาที่ไปสาเหตุของปัญหา และค่อย ๆ หาวิธีแก้ หากวิธีนี้ไม่สำเร็จก็เปลี่ยนวิธีใหม่ ทักษะนี้สามารถประยุกต์ใช้กับชีวิตจริงของพวกเขาได้ ทำให้รู้สึกว่าทุกปัญหา มีทางออกเป็นการสร้างพื้นฐานการคิด และจิตใจให้เข้มแข็ง มีความพยายามมากขึ้น ให้น้อง ๆ พร้อมต่อยอดไปได้ในทุก ๆ เรื่อง ไม่ว่าการเข้าหาวิทยาลัย การทำงานในอนาคต หรือทำอะไรก็ตามในชีวิตของพวกเขา")}
         </p>
       </motion.div>
 
       {/* Sections */}
-      <div className="max-w-4xl mx-auto px-4 py-16">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <motion.h3
           className="text-center text-xl md:text-2xl font-bold text-gray-800 dark:text-white mb-2"
           initial={{ opacity: 0, y: 20 }}
@@ -87,7 +79,7 @@ export default function JuniorsCoursePage() {
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
         >
-          การเรียนรู้ของน้อง ๆ จะแบ่งเป็น 2 ส่วนหลัก
+          {t("การเรียนรู้ของน้อง ๆ จะแบ่งเป็น 2 ส่วนหลัก")}
         </motion.h3>
         <div className="flex justify-center mb-10">
           <div className="w-16 h-1 rounded-full" style={{ backgroundColor: HEX }} />
@@ -104,23 +96,20 @@ export default function JuniorsCoursePage() {
           >
             <div className="h-1.5 w-full" style={{ backgroundColor: HEX }} />
             <div className="p-6 space-y-4">
-              <h4 className="font-bold text-lg" style={{ color: HEX }}>CODING :</h4>
+              <h4 className="font-bold text-lg" style={{ color: HEX }}>{t("CODING :")}</h4>
               <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
-                สนุกกับการเขียนโปรแกรมเนื้อต้นที่ไม่ยาก เสริมสร้างจินตนาการด้วย Block-Based Coding
-                การต่อ Block คำสั่งที่ใช้วิธีลาก-วางคำสั่งให้เป็นลำดับต่อ ๆ กัน
-                ทั้ง เรียน รู้และสะสมประสบการณ์กับการเขียนโปรแกรมที่หลากหลาย
-                ลงมือทำกิจกรรมด้วยตัวเอง พร้อมทั้งพัฒนาความซับซ้อนของโจทย์ภารกิจให้ทำหายมากขึ้นตามลำดับ
+                {t("สนุกกับการเขียนโปรแกรมเนื้อต้นที่ไม่ยาก เสริมสร้างจินตนาการด้วย Block-Based Coding การต่อ Block คำสั่งที่ใช้วิธีลาก-วางคำสั่งให้เป็นลำดับต่อ ๆ กัน ทั้ง เรียน รู้และสะสมประสบการณ์กับการเขียนโปรแกรมที่หลากหลาย ลงมือทำกิจกรรมด้วยตัวเอง พร้อมทั้งพัฒนาความซับซ้อนของโจทย์ภารกิจให้ทำหายมากขึ้นตามลำดับ")}
               </p>
 
               <div>
                 <p className="font-semibold text-gray-800 dark:text-gray-100 text-sm mb-2">
-                  Programming Language :
+                  {t("Programming Language :")}
                 </p>
                 <ul className="space-y-1">
                   {["Block-Based Coding", "Python", "C/C++"].map((item) => (
                     <li key={item} className="text-sm text-gray-600 dark:text-gray-400 flex items-center gap-2">
                       <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: HEX }} />
-                      {item}
+                      {t(item)}
                     </li>
                   ))}
                 </ul>
@@ -128,7 +117,7 @@ export default function JuniorsCoursePage() {
 
               <div>
                 <p className="font-semibold text-gray-800 dark:text-gray-100 text-sm mb-2">
-                  Coding Program :
+                  {t("Coding Program :")}
                 </p>
                 <ul className="space-y-1">
                   {[
@@ -144,7 +133,7 @@ export default function JuniorsCoursePage() {
                   ].map((item) => (
                     <li key={item} className="text-sm text-gray-600 dark:text-gray-400 flex items-center gap-2">
                       <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: HEX }} />
-                      {item}
+                      {t(item)}
                     </li>
                   ))}
                 </ul>
@@ -162,20 +151,14 @@ export default function JuniorsCoursePage() {
           >
             <div className="h-1.5 w-full" style={{ backgroundColor: HEX }} />
             <div className="p-6 space-y-4">
-              <h4 className="font-bold text-lg" style={{ color: HEX }}>ROBOTICS :</h4>
+              <h4 className="font-bold text-lg" style={{ color: HEX }}>{t("ROBOTICS :")}</h4>
               <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
-                เรียนรู้ส่วนประกอบและระบบการทำงานของหุ่นยนต์ รวมถึงการเขียนโปรแกรมควบคุมอุปกรณ์ต่าง ๆ
-                ของหุ่นยนต์ ฝึกการควบคุมหุ่นยนต์เพื่อทำกิจกรรมต่าง ๆ
-                ส่งเสริมให้น้อง ๆ เข้าใจหลักการและความสำคัญของอุปกรณ์ทุกส่วนของหุ่นยนต์
-                พร้อมทั้งสอดแทรกเนื้อหาทางด้านพื้นฐานวิศวกรรมเพื่อให้เป็นไปตามแนวการเรียนของวิชาวิทยาการคำนวณ
-                และ STEAM Education (Science Technology Engineering Art Mathematics)
-                รวมถึงเปิดโอกาสให้น้อง ๆ ได้เรียนรู้เทคโนโลยีใหม่ ๆ
-                และรู้ทันเทคโนโลยี ซึ่งสามารถนำไปต่อยอดได้ในอนาคตได้
+                {t("เรียนรู้ส่วนประกอบและระบบการทำงานของหุ่นยนต์ รวมถึงการเขียนโปรแกรมควบคุมอุปกรณ์ต่าง ๆ ของหุ่นยนต์ ฝึกการควบคุมหุ่นยนต์เพื่อทำกิจกรรมต่าง ๆ ส่งเสริมให้น้อง ๆ เข้าใจหลักการและความสำคัญของอุปกรณ์ทุกส่วนของหุ่นยนต์ พร้อมทั้งสอดแทรกเนื้อหาทางด้านพื้นฐานวิศวกรรมเพื่อให้เป็นไปตามแนวการเรียนของวิชาวิทยาการคำนวณ และ STEAM Education (Science Technology Engineering Art Mathematics) รวมถึงเปิดโอกาสให้น้อง ๆ ได้เรียนรู้เทคโนโลยีใหม่ ๆ และรู้ทันเทคโนโลยี ซึ่งสามารถนำไปต่อยอดได้ในอนาคตได้")}
               </p>
 
               <div>
                 <p className="font-semibold text-gray-800 dark:text-gray-100 text-sm mb-2">
-                  อุปกรณ์ที่ใช้สอน :
+                  {t("อุปกรณ์ที่ใช้สอน :")}
                 </p>
                 <ul className="space-y-1">
                   {[
@@ -188,7 +171,7 @@ export default function JuniorsCoursePage() {
                   ].map((item) => (
                     <li key={item} className="text-sm text-gray-600 dark:text-gray-400 flex items-center gap-2">
                       <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: HEX }} />
-                      {item}
+                      {t(item)}
                     </li>
                   ))}
                 </ul>
@@ -199,7 +182,7 @@ export default function JuniorsCoursePage() {
       </div>
 
       {/* Photo Gallery */}
-      <div className="max-w-4xl mx-auto px-4 pb-16">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           {[
             "/pictures/course/juniors-course/IMG_0718-scaled.jpg",
@@ -213,7 +196,7 @@ export default function JuniorsCoursePage() {
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: i * 0.1 }}
             >
-              <Image src={src} alt={`Juniors course ${i + 1}`} fill className="object-cover" />
+              <Image src={src} alt={`${t("Juniors course")} ${i + 1}`} fill className="object-cover" />
             </motion.div>
           ))}
         </div>

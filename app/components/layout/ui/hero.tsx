@@ -1,4 +1,6 @@
 "use client";
+
+import { useLanguage } from "@/app/components/language";
 // components/layout/hero.tsx
 import { motion, Variants } from "framer-motion";
 
@@ -9,6 +11,7 @@ import { motion, Variants } from "framer-motion";
  * - ปุ่ม CTA มี animation delay ตามลำดับ
  */
 export const Hero = ({ videoUrl }: { videoUrl: string }) => {
+  const { t } = useLanguage();
   // ตัวอักษรสีสันสำหรับ "EASY KIDS" — สีตาม navbar (Home→Contact)
   const easyKidsColors = [
     { char: "E", color: "#c87df5" },
@@ -63,7 +66,7 @@ export const Hero = ({ videoUrl }: { videoUrl: string }) => {
           className="w-full h-full object-cover"
         >
           <source src={videoUrl} type="video/mp4" />
-          Your browser does not support the video tag.
+          {t("Your browser does not support the video tag.")}
         </video>
 
         {/* Dark Overlay - ทำให้วิดีโอมืดลง เพื่อให้ข้อความอ่านง่ายขึ้น */}
@@ -86,7 +89,7 @@ export const Hero = ({ videoUrl }: { videoUrl: string }) => {
               className="inline-block text-white"
               variants={itemVariants}
             >
-              WE ARE
+              {t("WE ARE")}
             </motion.span>
             <br />
 
@@ -119,7 +122,7 @@ export const Hero = ({ videoUrl }: { videoUrl: string }) => {
             variants={itemVariants}
           >
             <p className="text-gray-200 text-md md:text-xl leading-relaxed">
-              ศูนย์การเรียนรู้การเขียนโปรแกรมและนวัตกรรมหุ่นยนต์ เน้นการลงมือทำจริง EasyKids Robotics
+              {t("ศูนย์การเรียนรู้การเขียนโปรแกรมและนวัตกรรมหุ่นยนต์ เน้นการลงมือทำจริง EasyKids Robotics")}
             </p>
           </motion.div>
 
@@ -129,7 +132,7 @@ export const Hero = ({ videoUrl }: { videoUrl: string }) => {
               href="#about"
               className="inline-flex items-center px-8 py-3 border border-orange-500 text-orange-500 hover:bg-orange-500 hover:text-white transition-all duration-300 rounded-sm group"
             >
-              เรียนรู้เพิ่มเติม
+              {t("เรียนรู้เพิ่มเติม")}
               <span className="ml-2 group-hover:translate-x-1 transition-transform">
                 →
               </span>

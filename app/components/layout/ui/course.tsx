@@ -1,4 +1,6 @@
 "use client";
+
+import { useLanguage } from "@/app/components/language";
 import { motion } from "framer-motion";
 import Image from "next/image";
 import { ChevronRight, CheckCircle2 } from "lucide-react";
@@ -64,6 +66,7 @@ const courses = [
 ];
 
 export const Courses = () => {
+  const { locale, t } = useLanguage();
   return (
     <section className="py-20 bg-slate-50" id="courses">
       <div className="max-w-7xl mx-auto px-4">
@@ -75,7 +78,7 @@ export const Courses = () => {
             className="text-4xl md:text-5xl font-black text-slate-800"
             viewport={{ once: true }}
           >
-            CODING & <span style={{ color: "#6eb7e5" }}>ROBOTICS</span> COURSES
+            {locale === "th" ? "คอร์สเขียนโปรแกรมและ" : "CODING & "}<span style={{ color: "#6eb7e5" }}>{locale === "th" ? "หุ่นยนต์" : "ROBOTICS"}</span>{locale === "en" && " COURSES"}
           </motion.h2>
           <div className="w-24 h-1.5 mx-auto rounded-full" style={{ backgroundColor: "#6eb7e5" }} />
         </div>
@@ -112,9 +115,9 @@ export const Courses = () => {
               <div className="p-6 grow space-y-4">
                 <div className="text-center">
                   <h3 style={{ color: course.hex }} className="text-xl font-bold">
-                    {course.age}
+                    {t(course.age)}
                   </h3>
-                  <p className="text-sm text-slate-400 italic">{course.desc}</p>
+                  <p className="text-sm text-slate-400 italic">{t(course.desc)}</p>
                 </div>
 
                 <div className="space-y-4 pt-4">
@@ -125,7 +128,7 @@ export const Courses = () => {
                           style={{ color: course.hex }}
                           className="w-4 h-4"
                         />
-                        {f.label}
+                        {t(f.label)}
                       </div>
                       {f.items.length > 0 && (
                         <ul className="pl-6 space-y-0.5">
@@ -135,7 +138,7 @@ export const Courses = () => {
                               className="text-xs text-slate-500 flex items-center gap-1"
                             >
                               <span className="w-1 h-1 bg-slate-300 rounded-full" />
-                              {item}
+                              {t(item)}
                             </li>
                           ))}
                         </ul>
@@ -151,7 +154,7 @@ export const Courses = () => {
                 style={{ backgroundColor: course.hex }}
                 className="w-full py-4 flex items-center justify-center gap-2 text-white font-bold transition-opacity hover:opacity-90"
               >
-                รายละเอียดเพิ่มเติม
+                {t("รายละเอียดเพิ่มเติม")}
                 <ChevronRight className="w-5 h-5" />
               </Link>
             </motion.div>

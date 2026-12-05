@@ -1,5 +1,7 @@
 "use client";
 
+import { useLanguage } from "@/app/components/language";
+
 import { motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
@@ -41,6 +43,7 @@ const sections = [
 ];
 
 export default function KidsCoursePage() {
+  const { t } = useLanguage();
   return (
     <div className="min-h-screen bg-white dark:bg-gray-950">
       {/* Back Button */}
@@ -52,7 +55,7 @@ export default function KidsCoursePage() {
             whileHover={{ x: -3 }}
             transition={{ duration: 0.2 }}
           >
-            ‹ กลับหน้าหลัก
+            {t("‹ กลับหน้าหลัก")}
           </motion.span>
         </Link>
       </div>
@@ -65,10 +68,10 @@ export default function KidsCoursePage() {
         transition={{ duration: 0.6 }}
       >
         <h1 className="text-3xl md:text-4xl font-bold text-gray-800 dark:text-white tracking-wide">
-          CODING & ROBOTICS COURSE
+          {t("CODING & ROBOTICS COURSE")}
         </h1>
         <h2 className="text-2xl md:text-3xl font-bold text-gray-800 dark:text-white mt-1">
-          <span style={{ color: HEX }}>KIDS</span> : Ages 5-7
+          <span style={{ color: HEX }}>KIDS</span> {t(": Ages 5-7")}
         </h2>
         <div className="mt-4 mx-auto w-16 h-1 rounded-full" style={{ backgroundColor: HEX }} />
       </motion.div>
@@ -81,31 +84,24 @@ export default function KidsCoursePage() {
         transition={{ duration: 0.6, delay: 0.2 }}
       >
         <p>
-          EasyKids Coding & Robotics for KIDS เหมาะสำหรับน้อง ๆ รุ่นเล็ก อายุ 5-7 ปี
-          โดยไม่จำเป็นต้องมีพื้นฐานมาก่อน
+          {t("EasyKids Coding & Robotics for KIDS เหมาะสำหรับน้อง ๆ รุ่นเล็ก อายุ 5-7 ปี โดยไม่จำเป็นต้องมีพื้นฐานมาก่อน")}
         </p>
         <p>
-          EasyKids Robotics จะสอนให้น้อง ๆ ลงมือทำ ทดลอง และแก้ไขปัญหาด้วยตัวเอง
-          การให้น้อง ๆ ได้เจอโจทย์และแก้ปัญหาบ่อย ๆ จะช่วยให้พวกเขาพัฒนาตัวเอง
-          เกิดความมั่นใจ ไม่กลัว และไม่หนีปัญหา
+          {t("EasyKids Robotics จะสอนให้น้อง ๆ ลงมือทำ ทดลอง และแก้ไขปัญหาด้วยตัวเอง การให้น้อง ๆ ได้เจอโจทย์และแก้ปัญหาบ่อย ๆ จะช่วยให้พวกเขาพัฒนาตัวเอง เกิดความมั่นใจ ไม่กลัว และไม่หนีปัญหา")}
         </p>
         <p>
-          น้อง ๆ จะสามารถแก้ปัญหาได้ รู้ที่มาที่ไป สาเหตุของปัญหา และค่อย ๆ
-          หาวิธีแก้ หากวิธีนี้ไม่สำเร็จก็เปลี่ยนวิธีใหม่ ทักษะนี้สามารถประยุกต์ใช้กับชีวิตจริงของพวกเขาได้
-          ทำให้รู้สึกว่าทุกปัญหา มีทางออก
+          {t("น้อง ๆ จะสามารถแก้ปัญหาได้ รู้ที่มาที่ไป สาเหตุของปัญหา และค่อย ๆ หาวิธีแก้ หากวิธีนี้ไม่สำเร็จก็เปลี่ยนวิธีใหม่ ทักษะนี้สามารถประยุกต์ใช้กับชีวิตจริงของพวกเขาได้ ทำให้รู้สึกว่าทุกปัญหา มีทางออก")}
         </p>
         <p>
-          เป็นการสร้างพื้นฐานการคิดและจิตใจให้เข้มแข็ง มีความพยายามมากขึ้น ให้น้อง ๆ
-          พร้อมต่อยอดไปได้ในทุก ๆ เรื่อง ไม่ว่าการเข้าหาวิทยาลัย การทำงานในอนาคต
-          หรือทำอะไรก็ตามในชีวิตของพวกเขา
+          {t("เป็นการสร้างพื้นฐานการคิดและจิตใจให้เข้มแข็ง มีความพยายามมากขึ้น ให้น้อง ๆ พร้อมต่อยอดไปได้ในทุก ๆ เรื่อง ไม่ว่าการเข้าหาวิทยาลัย การทำงานในอนาคต หรือทำอะไรก็ตามในชีวิตของพวกเขา")}
         </p>
         <p className="italic font-semibold text-gray-700 dark:text-gray-200">
-           เรียนสนุก เข้าใจง่าย ได้ประสบการณ์ เน้นการลงมือทำ ทดลอง และแก้ไขปัญหาด้วยตัวเอง
+           {t("เรียนสนุก เข้าใจง่าย ได้ประสบการณ์ เน้นการลงมือทำ ทดลอง และแก้ไขปัญหาด้วยตัวเอง")}
         </p>
       </motion.div>
 
       {/* Sections */}
-      <div className="max-w-5xl mx-auto px-4 py-16">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <motion.h3
           className="text-center text-xl md:text-2xl font-bold text-gray-800 dark:text-white mb-2"
           initial={{ opacity: 0, y: 20 }}
@@ -113,13 +109,13 @@ export default function KidsCoursePage() {
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
         >
-          การเรียนรู้ของน้อง ๆ จะแบ่งเป็น 4 ส่วนหลัก
+          {t("การเรียนรู้ของน้อง ๆ จะแบ่งเป็น 4 ส่วนหลัก")}
         </motion.h3>
         <div className="flex justify-center mb-10">
           <div className="w-16 h-1 rounded-full" style={{ backgroundColor: HEX }} />
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {sections.map((sec, index) => (
             <motion.div
               key={sec.title}
@@ -130,12 +126,12 @@ export default function KidsCoursePage() {
               transition={{ duration: 0.5, delay: index * 0.1 }}
             >
               <div className="h-1.5 w-full" style={{ backgroundColor: sec.color }} />
-              <div className="p-5 flex flex-col gap-3">
-                <h4 className="font-bold text-base" style={{ color: sec.color }}>
-                  {sec.title} :
+              <div className="p-6 flex flex-col gap-4">
+                <h4 className="font-bold text-lg text-slate-800 dark:text-white">
+                  {t(sec.title)} :
                 </h4>
                 <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
-                  {sec.description}
+                  {t(sec.description)}
                 </p>
                 {sec.items && (
                   <ul className="space-y-1 mt-1">
@@ -144,7 +140,7 @@ export default function KidsCoursePage() {
                         key={item}
                         className="text-sm text-gray-600 dark:text-gray-400 before:content-['·'] before:mr-2"
                       >
-                        {item}
+                        {t(item)}
                       </li>
                     ))}
                   </ul>
@@ -156,7 +152,7 @@ export default function KidsCoursePage() {
       </div>
 
       {/* Photo Gallery */}
-      <div className="max-w-5xl mx-auto px-4 pb-16">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           {[
             "/pictures/course/kids-course/IMG_0017.jpg",
@@ -170,7 +166,7 @@ export default function KidsCoursePage() {
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: i * 0.1 }}
             >
-              <Image src={src} alt={`Kids course ${i + 1}`} fill className="object-cover" />
+              <Image src={src} alt={`${t("Kids course")} ${i + 1}`} fill className="object-cover" />
             </motion.div>
           ))}
         </div>
