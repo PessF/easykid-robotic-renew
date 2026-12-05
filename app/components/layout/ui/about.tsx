@@ -11,17 +11,19 @@ export const About = () => {
   const { t } = useLanguage();
   const logos = [
     { src: "/pictures/sup/arduino-logo.png", alt: "Arduino" },
-    { src: "/pictures/sup/microbit-logo.png", alt: "micro:bit" },
+    { src: "/pictures/sup/esp32-logo.png", alt: "ESP32" },
     { src: "/pictures/sup/scratch-logo.png", alt: "Scratch" },
+    { src: "/pictures/sup/c++-logo.png", alt: "C++" },
     { src: "/pictures/sup/python-logo.png", alt: "Python" },
+    { src: "/pictures/sup/yahboom-logo.jpg", alt: "Yahboom" },
     { src: "/pictures/sup/raspberrypi-logo.png", alt: "Raspberry Pi" },
+    { src: "/pictures/sup/tinkercad-logo.png", alt: "Tinkercad" },
     { src: "/pictures/sup/mblock-logo.png", alt: "mBlock" },
     { src: "/pictures/sup/pictoblox-logo.png", alt: "PictoBlox" },
     { src: "/pictures/sup/makeblock-logo.png", alt: "Makeblock" },
     { src: "/pictures/sup/blynk-logo.png", alt: "Blynk" },
-    { src: "/pictures/sup/tinkercad-logo.png", alt: "Tinkercad" },
-    { src: "/pictures/sup/c++-logo.png", alt: "C++" },
-    { src: "/pictures/sup/ros-logo.png", alt: "ROS" }
+    { src: "/pictures/sup/microbit-logo.png", alt: "micro:bit" },
+    { src: "/pictures/sup/ros-logo.png", alt: "ROS" },
   ];
 
   const containerVariants: Variants = {
