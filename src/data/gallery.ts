@@ -226,3 +226,18 @@ export const galleryData: GalleryDataType = {
   ],
 };
 
+export const galleryCatalog = {
+  class: galleryData.activities.filter(album => album.id < 6),
+  robot: galleryData.activities.filter(album => album.id === 6),
+  station: galleryData.activities.filter(album => album.id === 7),
+  event: galleryData.events,
+  rewards: galleryData.rewards,
+};
+
+export const galleryHeadings = [
+  { key: "class", th: "คลาส", en: "Class", title: "CLASS", hex: "#c87df5" },
+  { key: "robot", th: "หุ่นยนต์", en: "Robots", title: "ROBOTS", hex: "#878cf6" },
+  { key: "station", th: "สถานที่เรียน", en: "Place", title: "PLACE", hex: "#6eb7e5" },
+  { key: "event", th: "กิจกรรม", en: "Activities", title: "ACTIVITIES", hex: "#78bcaa" },
+  { key: "rewards", th: "รางวัล", en: "Achievements", title: "ACHIEVEMENTS", hex: "#e4b82a" },
+] as const;

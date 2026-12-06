@@ -1,5 +1,6 @@
 "use client";
 
+import { contact } from "@/src/data/contact";
 import { useLanguage } from "@/app/components/language";
 
 import {
@@ -17,7 +18,7 @@ export const Contact = () => {
       <div className="max-w-7xl mx-auto px-6">
         {/* หัวข้อหลัก - อิงตามภาพ image_4ed98b.jpg */}
         <div className="mb-20">
-          <h2 className="text-4xl font-bold text-gray-800 uppercase tracking-tight inline-block">
+          <h2 className="text-fluid-h2 font-bold text-gray-800 uppercase tracking-tight inline-block text-balance">
             {t("CONTACT US")}
           </h2>
           <div className="w-40 h-1 bg-gray-200 mt-2"></div>
@@ -36,8 +37,8 @@ export const Contact = () => {
                 <FaFacebook size={48} />
               </div>
               <div>
-                <h4 className="text-xl font-bold text-gray-800">Facebook</h4>
-                <p className="text-lg text-gray-500">
+                <h4 className="text-fluid-lead font-bold text-gray-800 text-balance">Facebook</h4>
+                <p className="text-fluid-body-lg text-gray-500 text-pretty">
                   Easykidsrobotics
                 </p>
               </div>
@@ -45,7 +46,7 @@ export const Contact = () => {
 
             {/* LINE */}
             <a
-              href="https://line.me/ti/p/@easykidsrobotics"
+              href={contact.line}
               target="_blank"
               className="flex items-center gap-6 group"
             >
@@ -53,8 +54,8 @@ export const Contact = () => {
                 <FaLine size={48} />
               </div>
               <div>
-                <h4 className="text-xl font-bold text-gray-800">LINE</h4>
-                <p className="text-lg text-gray-500">@easykidsrobotics</p>
+                <h4 className="text-fluid-lead font-bold text-gray-800 text-balance">LINE</h4>
+                <p className="text-fluid-body-lg text-gray-500 text-pretty">@easykidsrobotics</p>
               </div>
             </a>
 
@@ -64,11 +65,11 @@ export const Contact = () => {
                 <FaPhoneAlt size={40} />
               </div>
               <div>
-                <h4 className="text-xl font-bold text-gray-800">{t("Call")}</h4>
-                <p className="text-lg text-gray-600 font-medium">
+                <h4 className="text-fluid-lead font-bold text-gray-800 text-balance">{t("Call")}</h4>
+                <p className="text-fluid-body-lg text-gray-600 font-medium text-pretty">
                   {t("คอร์สเรียน 099 110 0202")}
                 </p>
-                <p className="text-lg text-gray-600 font-medium">
+                <p className="text-fluid-body-lg text-gray-600 font-medium text-pretty">
                   {t("สั่งซื้อสินค้า 093 219 9121")}
                 </p>
               </div>
@@ -76,16 +77,16 @@ export const Contact = () => {
 
             {/* Email */}
             <a
-              href="mailto:easykidsrobotics@gmail.com"
+              href={"mailto:"+contact.email}
               className="flex items-center gap-6 group"
             >
               <div className="text-[#E67E22] shrink-0">
                 <FaEnvelope size={44} />
               </div>
               <div>
-                <h4 className="text-xl font-bold text-gray-800">{t("Email")}</h4>
-                <p className="text-lg text-gray-500">
-                  easykidsrobotics@gmail.com
+                <h4 className="text-fluid-lead font-bold text-gray-800 text-balance">{t("Email")}</h4>
+                <p className="text-fluid-body-lg text-gray-500 text-pretty">
+                  {contact.email}
                 </p>
               </div>
             </a>
@@ -96,8 +97,8 @@ export const Contact = () => {
                 <FaMapMarkerAlt size={44} />
               </div>
               <div>
-                <h4 className="text-xl font-bold text-gray-800">{t("Address")}</h4>
-                <p className="text-lg text-gray-600 leading-relaxed font-medium">
+                <h4 className="text-fluid-lead font-bold text-gray-800 text-balance">{t("Address")}</h4>
+                <p className="text-fluid-body-lg text-gray-600 font-medium text-pretty">
                   {t("K-Park Business Center")} <br />
                   {t("111/44 Moo 2 T.Nonghoi A.Muang Chiang Mai 50000 THAILAND")}
                 </p>
@@ -108,7 +109,7 @@ export const Contact = () => {
           {/* ฝั่งขวา: แผนที่ Google Maps */}
           <div className="w-full">
             <div className="mb-6">
-              <h2 className="text-3xl font-bold text-gray-400 uppercase tracking-widest text-center">
+              <h2 className="text-fluid-h4 font-bold text-gray-400 uppercase tracking-widest text-center text-balance">
                 {t("LOCATION")}
               </h2>
               <div className="w-20 h-1 bg-gray-200 mx-auto mt-2"></div>

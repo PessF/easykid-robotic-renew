@@ -75,7 +75,7 @@ export const Courses = () => {
           <motion.h2
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            className="text-4xl md:text-5xl font-black text-slate-800"
+            className="text-fluid-h2 font-black text-slate-800"
             viewport={{ once: true }}
           >
             {locale === "th" ? "คอร์สเขียนโปรแกรมและ" : "CODING & "}<span style={{ color: "#6eb7e5" }}>{locale === "th" ? "หุ่นยนต์" : "ROBOTICS"}</span>{locale === "en" && " COURSES"}
@@ -114,19 +114,19 @@ export const Courses = () => {
               {/* Content */}
               <div className="p-6 grow space-y-4">
                 <div className="text-center">
-                  <h3 style={{ color: course.hex }} className="text-xl font-bold">
+                  <h3 style={{ color: course.hex }} className="text-fluid-card font-bold text-balance">
                     {t(course.age)}
                   </h3>
-                  <p className="text-sm text-slate-400 italic">{t(course.desc)}</p>
+                  <p className="text-fluid-body text-slate-400 italic text-pretty">{t(course.desc)}</p>
                 </div>
 
                 <div className="space-y-4 pt-4">
                   {course.features.map((f, i) => (
                     <div key={i} className="space-y-1">
-                      <div className="flex items-center gap-2 text-slate-700 font-semibold text-sm">
+                      <div className="flex items-center gap-2 text-slate-700 font-semibold text-fluid-body">
                         <CheckCircle2
                           style={{ color: course.hex }}
-                          className="w-4 h-4"
+                          className="size-[1em]"
                         />
                         {t(f.label)}
                       </div>
@@ -135,7 +135,7 @@ export const Courses = () => {
                           {f.items.map((item, j) => (
                             <li
                               key={j}
-                              className="text-xs text-slate-500 flex items-center gap-1"
+                              className="text-fluid-label text-slate-500 flex items-center gap-1"
                             >
                               <span className="w-1 h-1 bg-slate-300 rounded-full" />
                               {t(item)}
@@ -155,7 +155,7 @@ export const Courses = () => {
                 className="w-full py-4 flex items-center justify-center gap-2 text-white font-bold transition-opacity hover:opacity-90"
               >
                 {t("รายละเอียดเพิ่มเติม")}
-                <ChevronRight className="w-5 h-5" />
+                <ChevronRight className="size-[1.25em]" />
               </Link>
             </motion.div>
           ))}

@@ -48,10 +48,10 @@ export default function KidsCoursePage() {
     <div className="min-h-screen bg-white dark:bg-gray-950">
       {/* Back Button */}
       <div className="max-w-5xl mx-auto px-4 pt-8">
-        <Link href="/#courses">
+        <Link href="/#courses" className="inline-flex min-h-11 items-center">
           <motion.span
             style={{ color: HEX }}
-            className="inline-flex items-center gap-1 font-semibold text-sm cursor-pointer hover:underline"
+            className="inline-flex min-h-11 items-center gap-1 font-semibold text-fluid-body cursor-pointer hover:underline"
             whileHover={{ x: -3 }}
             transition={{ duration: 0.2 }}
           >
@@ -67,10 +67,10 @@ export default function KidsCoursePage() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6 }}
       >
-        <h1 className="text-3xl md:text-4xl font-bold text-gray-800 dark:text-white tracking-wide">
+        <h1 className="text-fluid-title font-bold text-gray-800 dark:text-white tracking-wide text-balance">
           {t("CODING & ROBOTICS COURSE")}
         </h1>
-        <h2 className="text-2xl md:text-3xl font-bold text-gray-800 dark:text-white mt-1">
+        <h2 className="text-fluid-h4 font-bold text-gray-800 dark:text-white mt-1 text-balance">
           <span style={{ color: HEX }}>KIDS</span> {t(": Ages 5-7")}
         </h2>
         <div className="mt-4 mx-auto w-16 h-1 rounded-full" style={{ backgroundColor: HEX }} />
@@ -78,7 +78,7 @@ export default function KidsCoursePage() {
 
       {/* Description */}
       <motion.div
-        className="max-w-3xl mx-auto px-6 text-center space-y-4 text-gray-600 dark:text-gray-300 text-sm md:text-base leading-relaxed"
+        className="max-w-3xl mx-auto px-6 text-center space-y-4 text-gray-600 dark:text-gray-300 text-fluid-body"
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, delay: 0.2 }}
@@ -103,7 +103,7 @@ export default function KidsCoursePage() {
       {/* Sections */}
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <motion.h3
-          className="text-center text-xl md:text-2xl font-bold text-gray-800 dark:text-white mb-2"
+          className="text-center text-fluid-h4 font-bold text-gray-800 dark:text-white mb-2"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -127,10 +127,10 @@ export default function KidsCoursePage() {
             >
               <div className="h-1.5 w-full" style={{ backgroundColor: sec.color }} />
               <div className="p-6 flex flex-col gap-4">
-                <h4 className="font-bold text-lg text-slate-800 dark:text-white">
+                <h4 className="font-bold text-fluid-card text-slate-800 dark:text-white text-balance">
                   {t(sec.title)} :
                 </h4>
-                <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                <p className="text-fluid-body text-gray-600 dark:text-gray-400 text-pretty">
                   {t(sec.description)}
                 </p>
                 {sec.items && (
@@ -138,7 +138,7 @@ export default function KidsCoursePage() {
                     {sec.items.map((item) => (
                       <li
                         key={item}
-                        className="text-sm text-gray-600 dark:text-gray-400 before:content-['·'] before:mr-2"
+                        className="text-fluid-body text-gray-600 dark:text-gray-400 before:content-['·'] before:mr-2"
                       >
                         {t(item)}
                       </li>

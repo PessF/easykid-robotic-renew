@@ -14,10 +14,10 @@ export default function ProjectCoursePage() {
     <div className="min-h-screen bg-white dark:bg-gray-950">
       {/* Back Button */}
       <div className="max-w-5xl mx-auto px-4 pt-8">
-        <Link href="/#courses">
+        <Link href="/#courses" className="inline-flex min-h-11 items-center">
           <motion.span
             style={{ color: HEX }}
-            className="inline-flex items-center gap-1 font-semibold text-sm cursor-pointer hover:underline"
+            className="inline-flex min-h-11 items-center gap-1 font-semibold text-fluid-body cursor-pointer hover:underline"
             whileHover={{ x: -3 }}
             transition={{ duration: 0.2 }}
           >
@@ -33,10 +33,10 @@ export default function ProjectCoursePage() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6 }}
       >
-        <h1 className="text-3xl md:text-4xl font-bold text-gray-800 dark:text-white tracking-wide">
+        <h1 className="text-fluid-title font-bold text-gray-800 dark:text-white tracking-wide text-balance">
           {t("CODING & ROBOTICS COURSE")}
         </h1>
-        <h2 className="text-2xl md:text-3xl font-bold text-gray-800 dark:text-white mt-1">
+        <h2 className="text-fluid-h4 font-bold text-gray-800 dark:text-white mt-1 text-balance">
           <span style={{ color: HEX }}>PROJECT</span> {t(": Ages 12+")}
         </h2>
         <div className="mt-4 mx-auto w-16 h-1 rounded-full" style={{ backgroundColor: HEX }} />
@@ -44,7 +44,7 @@ export default function ProjectCoursePage() {
 
       {/* Description */}
       <motion.div
-        className="max-w-3xl mx-auto px-6 text-center space-y-3 text-gray-600 dark:text-gray-300 text-sm md:text-base leading-relaxed"
+        className="max-w-3xl mx-auto px-6 text-center space-y-3 text-gray-600 dark:text-gray-300 text-fluid-body"
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, delay: 0.2 }}
@@ -77,8 +77,8 @@ export default function ProjectCoursePage() {
           </div>
 
           {/* Text */}
-          <div className="space-y-4 text-gray-600 dark:text-gray-300 text-sm leading-relaxed">
-            <p className="font-bold text-gray-800 dark:text-white text-base">
+          <div className="space-y-4 text-gray-600 dark:text-gray-300 text-fluid-body">
+            <p className="font-bold text-gray-800 dark:text-white text-fluid-body text-pretty">
                {t("Build, Code and Control your own robot!!")}
             </p>
             <p>
@@ -102,7 +102,7 @@ export default function ProjectCoursePage() {
           transition={{ duration: 0.6 }}
         >
           {/* Text */}
-          <div className="space-y-4 text-gray-600 dark:text-gray-300 text-sm leading-relaxed text-center md:text-left">
+          <div className="space-y-4 text-gray-600 dark:text-gray-300 text-fluid-body text-center md:text-left">
             <p>
               {t("EasyKids Robotics จะสอนให้น้อง ๆ ลงมือทำ ทดลอง และแก้ไขปัญหาด้วยตัวเอง")}
             </p>

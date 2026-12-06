@@ -83,7 +83,7 @@ export const Hero = ({ videoUrl }: { videoUrl: string }) => {
           viewport={{ once: true, amount: 0.5 }}
         >
           {/* ===== 2.1 Main Heading with Staggered Animation ===== */}
-          <motion.h1 className="text-4xl md:text-7xl font-extrabold leading-tight">
+          <motion.h1 className="text-fluid-display font-extrabold text-balance">
             {/* Line 1: "WE ARE" */}
             <motion.span
               className="inline-block text-white"
@@ -121,7 +121,7 @@ export const Hero = ({ videoUrl }: { videoUrl: string }) => {
             className="pl-4 border-l-2 border-orange-500"
             variants={itemVariants}
           >
-            <p className="text-gray-200 text-md md:text-xl leading-relaxed">
+            <p className="text-gray-200 text-fluid-lead text-pretty">
               {t("ศูนย์การเรียนรู้การเขียนโปรแกรมและนวัตกรรมหุ่นยนต์ เน้นการลงมือทำจริง EasyKids Robotics")}
             </p>
           </motion.div>

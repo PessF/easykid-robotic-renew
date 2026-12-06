@@ -1,0 +1,54 @@
+.section { position: relative; isolation: isolate; }
+.field {
+  position: absolute; inset: 0; z-index: 1; overflow: hidden; pointer-events: none;
+  contain: paint; opacity: 0;
+}
+.field[data-ready="true"] { animation: reveal .65s ease-out both; }
+.field, .field * { animation-play-state: paused !important; }
+.field[data-active="true"], .field[data-active="true"] * { animation-play-state: running !important; }
+@keyframes reveal { to { opacity: 1; } }
+.blob { position: absolute; width: clamp(320px,45vw,720px); aspect-ratio: 1;
+  background: radial-gradient(ellipse closest-side, var(--tint), transparent);
+  animation: drift var(--period) ease-in-out var(--phase) infinite alternate;
+}
+.first { --tint:rgba(184,154,248,.22); --period:26s; --phase:-9s; top:2%; left:-12%; }
+.second { --tint:rgba(200,125,245,.16); --period:32s; --phase:-24s; bottom:1%; right:-10%; }
+.third { --tint:rgba(135,140,246,.18); --period:20s; --phase:-5s; top:var(--horizon); left:12%; }
+@keyframes drift { from { transform:translate3d(-8%,6%,0); } to { transform:translate3d(8%,-8%,0) scale(1.15); } }
+.third,.floor,.horizon,.scan,.circuit,.cursor { display:none; }
+.particles { position:absolute; inset:0; width:100%; height:100%; opacity:.32; }
+@media(min-width:768px) {
+  .third,.floor,.horizon,.scan { display:block; }
+  .floor { position:absolute; inset:var(--horizon) 0 0; overflow:hidden; perspective:700px;
+    perspective-origin:center top; mask-image:linear-gradient(to bottom, transparent, #000 9%, #000 75%, transparent), linear-gradient(to right, transparent, #000 12%, #000 88%, transparent); mask-composite:intersect; }
+  .plane { position:absolute; inset:0 18%; transform-origin:center top; transform:rotateX(60deg); }
+  .grid { position:absolute; top:-64px; width:100%; height:calc(100% + 64px);
+    background-image:linear-gradient(rgba(184,154,248,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(184,154,248,.16) 1px,transparent 1px);
+    background-size:64px 64px; animation:gridTravel 2.4s linear infinite; }
+  .horizon,.scan::before { position:absolute; left:0; right:0; height:1px; background:linear-gradient(90deg,transparent,#b89af8,transparent); }
+  .horizon { top:var(--horizon); opacity:.35; }
+  .scan { position:absolute; inset:0; animation:sweep 9s linear infinite; }
+  .scan::before { content:""; opacity:.25; }
+}
+@keyframes gridTravel { to { transform:translateY(64px); } }
+@keyframes sweep { 0% {transform:translateY(0);opacity:0} 3% {opacity:1} 64% {opacity:1} 67%,100% {transform:translateY(100%);opacity:0} }
+@media(min-width:1280px) {
+  .circuit { display:block; position:absolute; top:var(--horizon); bottom:0; height:calc(100% - var(--horizon)); width:calc((100% - 72rem)/2); color:#b89af8; }
+  .left { left:0; } .right { right:0; transform:scaleX(-1); }
+  .pulse { stroke-dasharray:36 520; animation:signal var(--period) linear var(--phase) infinite; }
+}
+@keyframes signal { from {stroke-dashoffset:520} to {stroke-dashoffset:0} }
+@media(min-width:1280px) and (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .cursor { display:block; position:absolute; top:-240px; left:-240px; width:480px; height:480px; background:radial-gradient(closest-side,rgba(184,154,248,.10),transparent); }
+}
+@media(prefers-reduced-motion:reduce) {
+  .field[data-ready],.field *, .field { animation:none !important; }
+  .field { opacity:1; } .scan,.pulse,.cursor { display:none; }
+}
+.veil { z-index:2; pointer-events:none; }
+.content { position:relative; z-index:3; }
+.cards { width:100%; max-width:72rem; margin-inline:auto; }
+@media(min-width:1024px) {
+  .cards .row { max-width:none; }
+}
+

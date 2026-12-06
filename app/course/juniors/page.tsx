@@ -14,10 +14,10 @@ export default function JuniorsCoursePage() {
     <div className="min-h-screen bg-white dark:bg-gray-950">
       {/* Back Button */}
       <div className="max-w-5xl mx-auto px-4 pt-8">
-        <Link href="/#courses">
+        <Link href="/#courses" className="inline-flex min-h-11 items-center">
           <motion.span
             style={{ color: HEX }}
-            className="inline-flex items-center gap-1 font-semibold text-sm cursor-pointer hover:underline"
+            className="inline-flex min-h-11 items-center gap-1 font-semibold text-fluid-body cursor-pointer hover:underline"
             whileHover={{ x: -3 }}
             transition={{ duration: 0.2 }}
           >
@@ -33,10 +33,10 @@ export default function JuniorsCoursePage() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6 }}
       >
-        <h1 className="text-3xl md:text-4xl font-bold text-gray-800 dark:text-white tracking-wide">
+        <h1 className="text-fluid-title font-bold text-gray-800 dark:text-white tracking-wide text-balance">
           {t("CODING & ROBOTICS COURSE")}
         </h1>
-        <h2 className="text-2xl md:text-3xl font-bold text-gray-800 dark:text-white mt-1">
+        <h2 className="text-fluid-h4 font-bold text-gray-800 dark:text-white mt-1 text-balance">
           <span style={{ color: HEX }}>JUNIORS</span> {t(": Ages 8-12")}
         </h2>
         <div className="mt-4 mx-auto w-16 h-1 rounded-full" style={{ backgroundColor: HEX }} />
@@ -44,7 +44,7 @@ export default function JuniorsCoursePage() {
 
       {/* Description */}
       <motion.div
-        className="max-w-3xl mx-auto px-6 text-center space-y-4 text-gray-600 dark:text-gray-300 text-sm md:text-base leading-relaxed"
+        className="max-w-3xl mx-auto px-6 text-center space-y-4 text-gray-600 dark:text-gray-300 text-fluid-body"
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, delay: 0.2 }}
@@ -73,7 +73,7 @@ export default function JuniorsCoursePage() {
       {/* Sections */}
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <motion.h3
-          className="text-center text-xl md:text-2xl font-bold text-gray-800 dark:text-white mb-2"
+          className="text-center text-fluid-h4 font-bold text-gray-800 dark:text-white mb-2"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -96,18 +96,18 @@ export default function JuniorsCoursePage() {
           >
             <div className="h-1.5 w-full" style={{ backgroundColor: HEX }} />
             <div className="p-6 space-y-4">
-              <h4 className="font-bold text-lg" style={{ color: HEX }}>{t("CODING :")}</h4>
-              <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+              <h4 className="font-bold text-fluid-card text-balance" style={{ color: HEX }}>{t("CODING :")}</h4>
+              <p className="text-fluid-body text-gray-600 dark:text-gray-400 text-pretty">
                 {t("สนุกกับการเขียนโปรแกรมเนื้อต้นที่ไม่ยาก เสริมสร้างจินตนาการด้วย Block-Based Coding การต่อ Block คำสั่งที่ใช้วิธีลาก-วางคำสั่งให้เป็นลำดับต่อ ๆ กัน ทั้ง เรียน รู้และสะสมประสบการณ์กับการเขียนโปรแกรมที่หลากหลาย ลงมือทำกิจกรรมด้วยตัวเอง พร้อมทั้งพัฒนาความซับซ้อนของโจทย์ภารกิจให้ทำหายมากขึ้นตามลำดับ")}
               </p>
 
               <div>
-                <p className="font-semibold text-gray-800 dark:text-gray-100 text-sm mb-2">
+                <p className="font-semibold text-gray-800 dark:text-gray-100 text-fluid-body mb-2 text-pretty">
                   {t("Programming Language :")}
                 </p>
                 <ul className="space-y-1">
                   {["Block-Based Coding", "Python", "C/C++"].map((item) => (
-                    <li key={item} className="text-sm text-gray-600 dark:text-gray-400 flex items-center gap-2">
+                    <li key={item} className="text-fluid-body text-gray-600 dark:text-gray-400 flex items-center gap-2">
                       <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: HEX }} />
                       {t(item)}
                     </li>
@@ -116,7 +116,7 @@ export default function JuniorsCoursePage() {
               </div>
 
               <div>
-                <p className="font-semibold text-gray-800 dark:text-gray-100 text-sm mb-2">
+                <p className="font-semibold text-gray-800 dark:text-gray-100 text-fluid-body mb-2 text-pretty">
                   {t("Coding Program :")}
                 </p>
                 <ul className="space-y-1">
@@ -131,7 +131,7 @@ export default function JuniorsCoursePage() {
                     "PictoBlox (AI)",
                     "Engineering Design",
                   ].map((item) => (
-                    <li key={item} className="text-sm text-gray-600 dark:text-gray-400 flex items-center gap-2">
+                    <li key={item} className="text-fluid-body text-gray-600 dark:text-gray-400 flex items-center gap-2">
                       <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: HEX }} />
                       {t(item)}
                     </li>
@@ -151,13 +151,13 @@ export default function JuniorsCoursePage() {
           >
             <div className="h-1.5 w-full" style={{ backgroundColor: HEX }} />
             <div className="p-6 space-y-4">
-              <h4 className="font-bold text-lg" style={{ color: HEX }}>{t("ROBOTICS :")}</h4>
-              <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+              <h4 className="font-bold text-fluid-card text-balance" style={{ color: HEX }}>{t("ROBOTICS :")}</h4>
+              <p className="text-fluid-body text-gray-600 dark:text-gray-400 text-pretty">
                 {t("เรียนรู้ส่วนประกอบและระบบการทำงานของหุ่นยนต์ รวมถึงการเขียนโปรแกรมควบคุมอุปกรณ์ต่าง ๆ ของหุ่นยนต์ ฝึกการควบคุมหุ่นยนต์เพื่อทำกิจกรรมต่าง ๆ ส่งเสริมให้น้อง ๆ เข้าใจหลักการและความสำคัญของอุปกรณ์ทุกส่วนของหุ่นยนต์ พร้อมทั้งสอดแทรกเนื้อหาทางด้านพื้นฐานวิศวกรรมเพื่อให้เป็นไปตามแนวการเรียนของวิชาวิทยาการคำนวณ และ STEAM Education (Science Technology Engineering Art Mathematics) รวมถึงเปิดโอกาสให้น้อง ๆ ได้เรียนรู้เทคโนโลยีใหม่ ๆ และรู้ทันเทคโนโลยี ซึ่งสามารถนำไปต่อยอดได้ในอนาคตได้")}
               </p>
 
               <div>
-                <p className="font-semibold text-gray-800 dark:text-gray-100 text-sm mb-2">
+                <p className="font-semibold text-gray-800 dark:text-gray-100 text-fluid-body mb-2 text-pretty">
                   {t("อุปกรณ์ที่ใช้สอน :")}
                 </p>
                 <ul className="space-y-1">
@@ -169,7 +169,7 @@ export default function JuniorsCoursePage() {
                     "Arduino Robot",
                     "ชุดอุปกรณ์อื่น ๆ อีกมากมาย",
                   ].map((item) => (
-                    <li key={item} className="text-sm text-gray-600 dark:text-gray-400 flex items-center gap-2">
+                    <li key={item} className="text-fluid-body text-gray-600 dark:text-gray-400 flex items-center gap-2">
                       <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: HEX }} />
                       {t(item)}
                     </li>
