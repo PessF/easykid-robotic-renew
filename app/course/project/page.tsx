@@ -3,7 +3,7 @@
 import { useLanguage } from "@/app/components/language";
 
 import { motion } from "framer-motion";
-import Image from "next/image";
+import Image from "@/app/components/loading-image";
 import Link from "next/link";
 
 const HEX = "#d74d5e";

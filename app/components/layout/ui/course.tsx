@@ -2,7 +2,7 @@
 
 import { useLanguage } from "@/app/components/language";
 import { motion } from "framer-motion";
-import Image from "next/image";
+import Image from "@/app/components/loading-image";
 import { ChevronRight, CheckCircle2 } from "lucide-react";
 import Link from "next/link";
 const courses = [
@@ -12,7 +12,7 @@ const courses = [
     desc: "ไม่จำเป็นต้องมีพื้นฐาน",
     href: "/course/kids",
     hex: "#6eb7e5",
-    image: "/pictures/course/kids-course/IMG_8257-768x575.jpg",
+    image: "/pictures/EASYKIDS/KIDS/1.jpg",
     features: [
       { label: "Computer Skills", items: [] },
       { label: "Unplugged Coding", items: [] },
@@ -29,7 +29,7 @@ const courses = [
     desc: "ไม่จำเป็นต้องมีพื้นฐาน",
     href: "/course/juniors",
     hex: "#78bcaa",
-    image: "/pictures/course/juniors-course/IMG_0718-scaled.jpg",
+    image: "/pictures/EASYKIDS/JUNIORS/1.jpg",
     features: [
       {
         label: "Programming Language",
@@ -47,7 +47,7 @@ const courses = [
     desc: "ไม่จำเป็นต้องมีพื้นฐาน",
     href: "/course/seniors",
     hex: "#e08754",
-    image: "/pictures/course/seniors-course/IMG_0720-768x576.jpg",
+    image: "/pictures/EASYKIDS/SENIORS/1.jpg",
     features: [
       {
         label: "Advanced Languages",

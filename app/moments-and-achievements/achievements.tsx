@@ -2,7 +2,7 @@
 
 import { useLanguage } from "@/app/components/language";
 import { motion } from "framer-motion";
-import Image from "next/image";
+import Image from "@/app/components/loading-image";
 import { Calendar, MapPin, Award } from "lucide-react";
 
 export interface RewardAlbum {

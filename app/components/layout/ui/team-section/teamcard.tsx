@@ -1,7 +1,7 @@
 "use client";
 
 import { useLanguage } from "@/app/components/language";
-import Image from "next/image";
+import Image from "@/app/components/loading-image";
 import { motion } from "framer-motion";
 
 interface TeamMember {

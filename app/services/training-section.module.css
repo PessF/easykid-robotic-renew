@@ -1,12 +1,7 @@
-@keyframes approach {
-  from { transform: scale(1); }
-  to { transform: scale(1.05); }
-}
 @keyframes trace {
   to { stroke-dashoffset: -44; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .living { animation: approach 5s linear both; }
   .dash { animation: trace 8s linear infinite; }
   :global(#workshops) .dash { animation-duration: 6s; }
 }

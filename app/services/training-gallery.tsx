@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import Image from "next/image";
+import Image from "@/app/components/loading-image";
 import { useLanguage } from "@/app/components/language";
 import { CompetitionLightbox } from "./competition-lightbox";
 import { photos } from "./training-photos";

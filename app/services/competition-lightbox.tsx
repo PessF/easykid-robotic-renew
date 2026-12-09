@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, type RefObject } from "react";
-import Image, { getImageProps } from "next/image";
+import Image from "@/app/components/loading-image";
+import { getImageProps } from "next/image";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { useLanguage } from "@/app/components/language";
 

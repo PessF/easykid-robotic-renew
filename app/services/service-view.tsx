@@ -13,7 +13,7 @@ import {
   ArrowLeft, ArrowRight, ArrowUpRight, ClipboardList, Flag,
   Gamepad2, Users, Wrench, Timer, type LucideIcon,
 } from "lucide-react";
-import Image from "next/image";
+import Image from "@/app/components/loading-image";
 import Link from "next/link";
 import { services, type Service } from "@/src/data/services";
 

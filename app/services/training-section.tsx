@@ -1,18 +1,18 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-motion";
-import Image from "next/image";
+import { motion, useInView, useReducedMotion } from "framer-motion";
+import Image from "@/app/components/loading-image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { useLanguage } from "@/app/components/language";
 import type { Service } from "@/src/data/services";
 import { CompetitionLightbox } from "./competition-lightbox";
-import styles from "./training-section.module.css";
 
 import { photos } from "./training-photos";
 import { TrainingTrails } from "./training-trails";
 
+const slides = photos.slice(0, 3);
 const tiles = [
   { index: 0, layout: "col-span-2 aspect-[4/3] lg:col-span-8 lg:col-start-1 lg:row-start-1 lg:aspect-square", sizes: "(min-width:1152px) 400px, (min-width:1024px) 36vw, calc(100vw - 3rem)" },
   { index: 3, layout: "aspect-[4/3] lg:col-span-4 lg:col-start-9 lg:row-start-1 lg:mt-8 lg:aspect-[3/4]", sizes: "(min-width:1152px) 196px, (min-width:1024px) 18vw, 44vw" },
@@ -25,36 +25,42 @@ const ease = [0.22, 1, 0.36, 1] as const;
 
 export default function TrainingSection({ service }: { service: Service }) {
   const { locale, t } = useLanguage();
-  const section = useRef<HTMLElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
-  const inView = useInView(section);
   const reduced = useReducedMotion();
-  const [visible, setVisible] = useState(false);
   const [finePointer, setFinePointer] = useState(false);
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
   const [index, select] = useState<number | null>(null);
-  const [frame, setFrame] = useState(0);
-  const playing = inView && visible && !reduced && index === null;
+  const section = useRef<HTMLElement>(null);
+  const inView = useInView(section);
+  const [slide, setSlide] = useState(0);
+  useEffect(() => {
+    if (!inView || reduced || index !== null) return;
+    let timer: number | undefined;
+    const sync = () => {
+      window.clearInterval(timer);
+      if (!document.hidden) {
+        timer = window.setInterval(() => setSlide(current => (current + 1) % slides.length), 5000);
+      }
+    };
+    sync();
+    document.addEventListener("visibilitychange", sync);
+    return () => {
+      window.clearInterval(timer);
+      document.removeEventListener("visibilitychange", sync);
+    };
+  }, [inView, reduced, index]);
   const hoverEnabled = finePointer && !reduced;
   useEffect(() => {
     const query = window.matchMedia("(hover:hover) and (pointer:fine)");
     const sync = () => {
-      setVisible(!document.hidden);
       setFinePointer(query.matches);
     };
     sync();
-    document.addEventListener("visibilitychange", sync);
     query.addEventListener("change", sync);
     return () => {
-      document.removeEventListener("visibilitychange", sync);
       query.removeEventListener("change", sync);
     };
   }, []);
-  useEffect(() => {
-    if (!playing) return;
-    const timer = window.setInterval(() => setFrame(value => (value + 1) % 3), 5000);
-    return () => window.clearInterval(timer);
-  }, [playing]);
 
   const heading = service.slug + "-heading";
   return (
@@ -84,8 +90,7 @@ export default function TrainingSection({ service }: { service: Service }) {
         </motion.div>
         <div className="relative isolate grid grid-cols-2 items-start gap-3 lg:col-span-8 lg:grid-cols-12">
           {tiles.map((tile, i) => {
-            const lead = i === 0;
-            const photoIndex = lead && !reduced ? frame : tile.index;
+            const photoIndex = i === 0 && !reduced ? slide : tile.index;
             const photo = photos[photoIndex];
             const hovered = hoverEnabled && hoveredIndex === i;
             return (
@@ -99,15 +104,14 @@ export default function TrainingSection({ service }: { service: Service }) {
                   animate={{ y: hovered ? -6 : 0, opacity: hoverEnabled && hoveredIndex !== null && !hovered ? .75 : 1 }}
                   transition={{ duration: reduced ? 0 : .25, ease }}
                   className={`relative block size-full min-h-11 cursor-zoom-in overflow-hidden rounded-3xl bg-slate-200 text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-800 ${hovered ? "shadow-xl" : "shadow-md"}`}>
-                  <motion.span className="absolute inset-0" animate={{ scale: hovered ? 1.05 : 1 }} transition={{ duration: reduced ? 0 : .7, ease }}>
-                    <AnimatePresence initial={false}>
-                      <motion.span key={photo.image} className="absolute inset-0" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-                        transition={{ duration: reduced ? 0 : .7 }}>
-                        <Image unoptimized fill src={photo.image} alt={t(photo.alt)} sizes={tile.sizes}
-                          className={`object-cover ${lead ? styles.living : ""}`} style={{ animationPlayState: playing ? "running" : "paused" }} />
-                      </motion.span>
-                    </AnimatePresence>
-                  </motion.span>
+                  {i === 0 ? slides.map((item, n) => (
+                    <span key={item.image} aria-hidden={n !== photoIndex}
+                      className={`absolute inset-0 transition-opacity duration-700 motion-reduce:transition-none ${n === photoIndex ? "opacity-100" : "opacity-0"}`}>
+                      <Image unoptimized fill src={item.image} alt={t(item.alt)} sizes={tile.sizes} className="object-cover" />
+                    </span>
+                  )) : (
+                    <Image unoptimized fill src={photo.image} alt={t(photo.alt)} sizes={tile.sizes} className="object-cover" />
+                  )}
                 </motion.button>
               </motion.div>
             );

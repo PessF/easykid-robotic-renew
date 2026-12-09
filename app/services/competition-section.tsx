@@ -5,7 +5,7 @@ import { motion, useMotionTemplate, useMotionValue, useReducedMotion, useSpring,
 import { ArrowRight, Maximize2 } from "lucide-react";
 import { hud } from "./competition-font";
 import { CompetitionLightbox } from "./competition-lightbox";
-import Image from "next/image";
+import Image from "@/app/components/loading-image";
 import Link from "next/link";
 import { useLanguage } from "@/app/components/language";
 import type { Service } from "@/src/data/services";

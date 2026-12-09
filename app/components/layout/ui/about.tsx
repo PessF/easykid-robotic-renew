@@ -2,7 +2,7 @@
 
 import { useLanguage } from "@/app/components/language";
 import { motion, Variants } from "framer-motion";
-import Image from "next/image";
+import Image from "@/app/components/loading-image";
 import { Target, Lightbulb, Rocket, Trophy } from "lucide-react";
 
 const HEX = "#e08754";

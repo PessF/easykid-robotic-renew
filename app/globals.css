@@ -137,3 +137,7 @@ body {
   p { text-wrap: pretty; }
   a[href^="mailto:"], a[href^="http"] { overflow-wrap: anywhere; }
 }
+
+img[data-image-pending] {
+  background: url("/image-loading.svg") center / 2rem 2rem no-repeat;
+}

@@ -2,7 +2,7 @@
 
 import { useLanguage } from "@/app/components/language";
 
-import Image from "next/image";
+import Image from "@/app/components/loading-image";
 import { smoothScrollTo } from "@/src/scroll";
 
 export const LogoEs = () => {

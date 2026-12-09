@@ -1,6 +1,6 @@
 const base = "/pictures/EASYKIDS/training/";
 export const photos: readonly { image: string; alt: string }[] = [
-  { image: base + "ถ.jpg", alt: "นักเรียนล้อมสนามสีเขียวเพื่อดูหุ่นยนต์ทำภารกิจ" },
+  { image: base + "workshop-arena.jpg", alt: "นักเรียนล้อมสนามสีเขียวเพื่อดูหุ่นยนต์ทำภารกิจ" },
   { image: base + "4.jpg", alt: "ผู้เรียนยืนสองข้างสนามหุ่นยนต์ในห้องอบรม" },
   { image: base + "12.jpg", alt: "ผู้เรียนชมการสาธิตที่สนามหุ่นยนต์หน้าเวที" },
   { image: base + "10.jpg", alt: "ผู้เรียนนั่งหน้าแล็ปท็อปโดยมีตัวอย่างบล็อกคำสั่งบนจอฉาย" },

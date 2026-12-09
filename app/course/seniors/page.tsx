@@ -3,7 +3,7 @@
 import { useLanguage } from "@/app/components/language";
 
 import { motion } from "framer-motion";
-import Image from "next/image";
+import Image from "@/app/components/loading-image";
 import Link from "next/link";
 
 const HEX = "#e08754";
@@ -179,8 +179,8 @@ export default function SeniorsCoursePage() {
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           {[
-            "/pictures/course/seniors-course/IMG_0720-768x576.jpg",
-            "/pictures/course/seniors-course/Copy-of-IMG_6362-768x576.jpg",
+            "/pictures/EASYKIDS/SENIORS/1.jpg",
+            "/pictures/EASYKIDS/SENIORS/2.jpg",
           ].map((src, i) => (
             <motion.div
               key={src}

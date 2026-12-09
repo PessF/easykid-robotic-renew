@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type MouseEvent, type PointerEvent } from "react";
 import { AnimatePresence, MotionConfig, motion, useReducedMotion, useScroll } from "framer-motion";
 import { ArrowLeft, ArrowRight, ArrowDown, CalendarDays, Copy, Mail, MapPin, Maximize2, MessageCircle, Phone, Users, GraduationCap } from "lucide-react";
-import Image from "next/image";
+import Image from "@/app/components/loading-image";
 import Link from "next/link";
 import { useLanguage } from "@/app/components/language";
 import type { Service } from "@/src/data/services";

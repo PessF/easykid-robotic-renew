@@ -3,7 +3,7 @@
 import { useLanguage } from "@/app/components/language";
 // เพิ่มการนำเข้า Suspense จาก react
 import { useState, useEffect, Suspense } from "react";
-import Image from "next/image";
+import Image from "@/app/components/loading-image";
 import { useRouter, useSearchParams } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import type { Album, SubActivity, galleryCatalog, galleryHeadings } from '@/src/data/gallery';
