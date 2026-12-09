@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      .arc { transform-origin: 16px 16px; animation: spin .85s linear infinite; }
+      @keyframes spin { to { transform: rotate(360deg); } }
+    }
+  </style>
+  <circle cx="16" cy="16" r="12" stroke="#b4d5cb" stroke-width="3"/>
+  <path class="arc" d="M16 4a12 12 0 0 1 12 12" stroke="#196653" stroke-width="3" stroke-linecap="round"/>
+</svg>

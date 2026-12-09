@@ -14,6 +14,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
   return {
     title: "EasyKids Robotics",
+    icons: { icon: { url: "/favicon.svg", type: "image/svg+xml", sizes: "any" } },
     description: locale === "en" ? "Hands-on coding and robotics courses, workshops and competitions." : "คอร์สเขียนโปรแกรมและหุ่นยนต์ กิจกรรมอบรมและการแข่งขันที่เน้นการลงมือทำ",
   };
 }
@@ -25,7 +26,7 @@ export default async function RootLayout({
 }>) {
   const locale = await getLocale();
   return (
-    <html lang={locale}>
+    <html lang={locale} data-scroll-behavior="smooth">
       <body
         className={`${kanit.variable} font-sans antialiased`}
       >

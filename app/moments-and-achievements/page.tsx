@@ -1,9 +1,6 @@
-import { readHeadings } from '@/src/server/gallery-headings';
+import { galleryCatalog, galleryHeadings } from '@/src/data/gallery';
 import Gallery from './gallery';
-import { readCatalog } from '@/src/server/gallery';
-
-// export const dynamic = 'force-dynamic'; // Restore for database-backed editing.
 
 export default function MomentsPage() {
-  return <Gallery catalog={readCatalog()} headings={readHeadings()} />;
+  return <Gallery catalog={galleryCatalog} headings={galleryHeadings} />;
 }

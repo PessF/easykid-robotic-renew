@@ -1,7 +1,7 @@
 "use client";
 
 import { useLanguage } from "@/app/components/language";
-import Image from "next/image";
+import Image from "@/app/components/loading-image";
 import { motion } from "framer-motion";
 
 interface TeamMember {
@@ -66,12 +66,12 @@ export const TeamMemberCard = ({ member }: { member: TeamMember }) => {
       {/* 3. ข้อมูลครู */}
       <div className="flex flex-col gap-2 grow relative z-10">
         <h3
-          className={`font-bold ${nicknameColor} uppercase tracking-wider ${isSmall ? "text-xl" : "text-2xl"} drop-shadow-sm`}
+          className={`font-bold ${nicknameColor} uppercase tracking-wider ${isSmall ? "text-fluid-lead" : "text-fluid-card"} text-balance drop-shadow-sm`}
         >
           {member.nickname}
         </h3>
         <p
-          className={`font-light text-gray-700 dark:text-gray-200 mb-3 ${isSmall ? "text-sm" : "text-lg"} tracking-wide`}
+          className={`font-light text-gray-700 dark:text-gray-200 mb-3 ${isSmall ? "text-fluid-body" : "text-fluid-body-lg"} text-pretty [overflow-wrap:anywhere] tracking-wide`}
         >
           {t(member.fullName)}
         </p>
@@ -83,10 +83,10 @@ export const TeamMemberCard = ({ member }: { member: TeamMember }) => {
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             transition={{ delay: 0.3 }}
-            className="text-sm text-gray-600 dark:text-gray-300 space-y-2 pt-4 border-t border-gray-200/50 dark:border-gray-700/50"
+            className="text-fluid-body text-gray-600 dark:text-gray-300 space-y-2 pt-4 border-t border-gray-200/50 dark:border-gray-700/50"
           >
             {member.qualifications.map((qual, idx) => (
-              <p key={idx} className="leading-relaxed">
+              <p key={idx} className="text-fluid-body">
                 {t(qual)}
               </p>
             ))}

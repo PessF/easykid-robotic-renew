@@ -1,5 +1,5 @@
 // src/app/utils/scroll.ts
-export const smoothScrollTo = (targetId: string) => {
+export const smoothScrollTo = (targetId: string, options?: { offset: number; behavior: ScrollBehavior }) => {
   if (typeof window === "undefined" || !targetId.startsWith("#")) return;
 
   
@@ -13,12 +13,12 @@ export const smoothScrollTo = (targetId: string) => {
     const elementPosition = elementRect - bodyRect;
     
     
-    const offset = window.innerWidth < 768 ? 80 : 112; 
+    const offset = options?.offset ?? (window.innerWidth < 768 ? 80 : 112); 
     const offsetPosition = elementPosition - offset;
 
     window.scrollTo({
       top: offsetPosition,
-      behavior: "smooth"
+      behavior: options?.behavior ?? "smooth"
     });
   } else {
     console.warn(`Element with id ${id} not found`);

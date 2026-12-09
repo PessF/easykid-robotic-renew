@@ -2,7 +2,7 @@
 
 import { useLanguage } from "@/app/components/language";
 import { motion, Variants } from "framer-motion";
-import Image from "next/image";
+import Image from "@/app/components/loading-image";
 import { Target, Lightbulb, Rocket, Trophy } from "lucide-react";
 
 const HEX = "#e08754";
@@ -96,11 +96,11 @@ export const About = () => {
         >
           {/* Title */}
           <motion.div variants={itemVariants} className="text-center space-y-4">
-            <h2 className="text-2xl md:text-5xl lg:text-6xl font-extrabold text-gray-800 leading-tight">
+            <h2 className="text-fluid-h2 font-extrabold text-gray-800 text-balance">
               {t("ศูนย์การเรียนรู้การเขียนโปรแกรม")} <br />
               <span style={{ color: HEX }}>{t("และนวัตกรรมหุ่นยนต์")}</span>
             </h2>
-            <p className="text-xl md:text-2xl lg:text-3xl font-semibold tracking-wide" style={{ color: HEX }}>
+            <p className="text-fluid-h4 font-semibold tracking-wide text-pretty" style={{ color: HEX }}>
               EasyKids Robotics
             </p>
           </motion.div>
@@ -110,10 +110,10 @@ export const About = () => {
             {/* Left */}
             <motion.div variants={itemVariants} className="space-y-6">
               <div className="space-y-4 text-gray-700">
-                <p className="text-lg leading-relaxed">
+                <p className="text-fluid-body-lg text-pretty">
                   {t("EasyKids Robotics ก่อตั้งขึ้นเมื่อปี 2556 โดยมุ่งมั่นที่ต้องการส่งต่อประสบการณ์การแข่งขันหุ่นยนต์ระดับนานาชาติ สู่แนวทางการเรียนรู้ที่จับต้องได้จริง")}
                 </p>
-                <p className="text-lg leading-relaxed">
+                <p className="text-fluid-body-lg text-pretty">
                   {t("เจตจำนงของเราไม่ใช่เพียงแค่การสอนเขียนโปรแกรม แต่คือการสร้างพื้นที่ให้เด็กๆ ได้ปลดปล่อยจินตนาการผ่านการสร้างสรรค์นวัตกรรม")}
                 </p>
               </div>
@@ -123,7 +123,7 @@ export const About = () => {
                 className="p-6 rounded-lg border"
                 style={{ backgroundColor: `${HEX}12`, borderColor: `${HEX}40` }}
               >
-                <p className="italic text-lg font-medium" style={{ color: HEX }}>
+                <p className="italic text-fluid-body-lg font-medium text-pretty" style={{ color: HEX }}>
                    {t("เรียนสนุก เข้าใจง่าย ได้ประสบการณ์ เน้นการลงมือทำ ทดลอง และแก้ไขปัญหาด้วยตัวเอง")}
                 </p>
               </div>
@@ -132,14 +132,14 @@ export const About = () => {
             {/* Right */}
             <motion.div variants={itemVariants} className="space-y-6">
               <div className="space-y-4 text-gray-700">
-                <p className="text-lg leading-relaxed">
+                <p className="text-fluid-body-lg text-pretty">
                   {t("เราเชื่อมั่นในพลังของการ")}{" "}
                   <span className="font-semibold" style={{ color: HEX }}>
                     {t("เรียนรู้ผ่านการลงมือทำ")}
                   </span>{" "}
                   {t("(Learning by Doing) โดยมุ่งเน้นการฝึกให้เด็กเผชิญหน้าและแก้ปัญหาด้วยตัวเอง")}
                 </p>
-                <p className="text-lg leading-relaxed">
+                <p className="text-fluid-body-lg text-pretty">
                   {t("ทักษะการคิดอย่างเป็นระบบและการไม่ย่อท้อต่ออุปสรรคจะเป็นเข็มทิศสำคัญที่ช่วยให้พวกเขาประสบความสำเร็จในอนาคต")}
                 </p>
               </div>
@@ -147,10 +147,10 @@ export const About = () => {
               {/* Key features */}
               <div className="space-y-3">
                 {[
-                  { icon: <Target className="w-5 h-5" style={{ color: HEX }} />, text: "ทักษะการแก้ปัญหาเชิงระบบ" },
-                  { icon: <Lightbulb className="w-5 h-5" style={{ color: HEX }} />, text: "การสร้างสรรค์นวัตกรรม" },
-                  { icon: <Rocket className="w-5 h-5" style={{ color: HEX }} />, text: "การทำงานเป็นทีม" },
-                  { icon: <Trophy className="w-5 h-5" style={{ color: HEX }} />, text: "ความมั่นใจในการประสบความสำเร็จ" },
+                  { icon: <Target className="size-[1.25em]" style={{ color: HEX }} />, text: "ทักษะการแก้ปัญหาเชิงระบบ" },
+                  { icon: <Lightbulb className="size-[1.25em]" style={{ color: HEX }} />, text: "การสร้างสรรค์นวัตกรรม" },
+                  { icon: <Rocket className="size-[1.25em]" style={{ color: HEX }} />, text: "การทำงานเป็นทีม" },
+                  { icon: <Trophy className="size-[1.25em]" style={{ color: HEX }} />, text: "ความมั่นใจในการประสบความสำเร็จ" },
                 ].map((feature, index) => (
                   <motion.div
                     key={index}
@@ -161,7 +161,7 @@ export const About = () => {
                     className="flex items-center gap-3 text-gray-600"
                   >
                     {feature.icon}
-                    <span className="text-lg">{t(feature.text)}</span>
+                    <span className="text-fluid-body-lg">{t(feature.text)}</span>
                   </motion.div>
                 ))}
               </div>
@@ -177,7 +177,7 @@ export const About = () => {
 
           {/* Partners Logo Section */}
           <motion.div variants={itemVariants} className="space-y-8">
-            <h3 className="text-2xl font-bold text-gray-800 text-center">
+            <h3 className="text-fluid-h3 font-bold text-gray-800 text-center text-balance">
               {t("พัฒนาเด็กด้วยเพลตฟอร์มชั้นนำของโลกด้านหุ่นยนต์และการเขียนโปรแกรม")}
             </h3>
 

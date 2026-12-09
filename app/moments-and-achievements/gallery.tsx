@@ -3,11 +3,10 @@
 import { useLanguage } from "@/app/components/language";
 // เพิ่มการนำเข้า Suspense จาก react
 import { useState, useEffect, Suspense } from "react";
-import Image from "next/image";
+import Image from "@/app/components/loading-image";
 import { useRouter, useSearchParams } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import type { Album, SubActivity } from '@/src/data/gallery';
-import type { Catalog } from '@/src/server/gallery';
+import type { Album, SubActivity, galleryCatalog, galleryHeadings } from '@/src/data/gallery';
 import { Clock, ChevronRight, X } from "lucide-react";
 import { ClassTab } from "./class";
 import { RobotsTab } from "./robots";
@@ -15,10 +14,10 @@ import { PlaceTab } from "./place";
 import { ActivitiesTab } from "./activities";
 import { AchievementsTab } from "./achievements";
 
-type TabType = "class" | "robot" | "station" | "event" | "rewards";
+type TabType = keyof typeof galleryCatalog;
 
 // 1. แยกโค้ดเดิมที่ใช้ useSearchParams มาไว้ในคอมโพเนนต์ย่อยนี้
-type GalleryProps = { catalog: Catalog; headings: import('@/src/server/gallery-headings').Heading[] };
+type GalleryProps = { catalog: typeof galleryCatalog; headings: typeof galleryHeadings };
 
 function MomentsContent({ catalog, headings }: GalleryProps) {
   const { locale, t } = useLanguage();
@@ -67,9 +66,9 @@ function MomentsContent({ catalog, headings }: GalleryProps) {
         <div className="w-full px-4 lg:px-6 flex items-center justify-between h-20 md:h-24">
           <button
             onClick={handleBack}
-            className="flex items-center gap-2 text-white font-bold text-base hover:text-gray-300 transition-colors group shrink-0"
+            className="flex items-center gap-2 text-white font-bold text-fluid-body hover:text-gray-300 transition-colors group shrink-0"
           >
-            <ChevronRight className="rotate-180 w-5 h-5 group-hover:-translate-x-0.5 transition-transform" />
+            <ChevronRight className="rotate-180 size-[1.25em] group-hover:-translate-x-0.5 transition-transform" />
             {t("กลับหน้าหลัก")}
           </button>
 
@@ -82,7 +81,7 @@ function MomentsContent({ catalog, headings }: GalleryProps) {
               >
                 <span
                   style={{ color: hex }}
-                  className="text-sm lg:text-base font-black tracking-wide leading-tight"
+                  className="text-fluid-body font-black tracking-wide"
                 >
                   {locale === "th" ? th : en}
                 </span>
@@ -135,7 +134,7 @@ function MomentsContent({ catalog, headings }: GalleryProps) {
                     >
                       <span
                         style={{ color: hex }}
-                        className="font-black text-sm tracking-wide block"
+                        className="font-black text-fluid-body tracking-wide block"
                       >
                         {locale === "th" ? th : en}
                       </span>
@@ -149,11 +148,11 @@ function MomentsContent({ catalog, headings }: GalleryProps) {
       </div>
 
       <main className="px-4 mt-6">
-        <h1 className="text-3xl font-black mb-4 text-center text-gray-900 tracking-tight">
+        <h1 className="text-fluid-title font-black mb-4 text-center text-gray-900 tracking-tight text-balance">
           {t(headings.find(h=>h.key===activeTab)?.title)}
         </h1>
 
-        {(activeTab === 'robot' || activeTab === 'station') && <header className="mx-auto mb-5 max-w-4xl"><h2 className="text-xl font-bold">{t(catalog[activeTab][0]?.title)}</h2><p>{t(catalog[activeTab][0]?.text)}</p></header>}
+        {(activeTab === 'robot' || activeTab === 'station') && <header className="mx-auto mb-5 max-w-4xl"><h2 className="text-fluid-h4 font-bold text-balance text-pretty">{t(catalog[activeTab][0]?.title)}</h2><p>{t(catalog[activeTab][0]?.text)}</p></header>}
         {activeTab === 'class' && (
           <ClassTab activities={catalog.class} setSelectedAlbum={setSelectedAlbum} />
         )}
@@ -203,17 +202,17 @@ function MomentsContent({ catalog, headings }: GalleryProps) {
                   }
                   className="flex items-center gap-2 px-3 py-1.5 hover:bg-gray-100 rounded-lg transition-colors text-gray-600 font-bold"
                 >
-                  <ChevronRight className="rotate-180 w-5 h-5" />
+                  <ChevronRight className="rotate-180 size-[1.25em]" />
                   {t(selectedSub ? "กลับไปหน้าอัลบั้ม" : "ปิด")}
                 </button>
 
                 <div className="h-6 w-px bg-gray-200 mx-2" />
 
                 <div>
-                  <h2 className="text-xl font-black text-gray-900 leading-none">
+                  <h2 className="text-fluid-h4 font-black text-gray-900 text-balance">
                     {t(selectedSub ? selectedSub.title : selectedAlbum.title)}
                   </h2>
-                  <p className="text-xs text-gray-500 mt-1">
+                  <p className="text-fluid-label text-gray-500 mt-1 text-pretty">
                     {selectedSub
                       ? `${t("ในอัลบั้ม")}: ${t(selectedAlbum.title)}`
                       : t(selectedAlbum.text)}
@@ -252,15 +251,15 @@ function MomentsContent({ catalog, headings }: GalleryProps) {
                         />
                         <div className="absolute inset-0 bg-black/10 group-hover:bg-transparent" />
                       </div>
-                      <h3 className="text-lg font-bold text-gray-800 flex items-center justify-between">
+                      <h3 className="text-fluid-card font-bold text-gray-800 flex items-center justify-between text-balance">
                         {t(sub.title)}
-                        <ChevronRight className="w-5 h-5 text-blue-500 opacity-0 group-hover:opacity-100 transition-all transform group-hover:translate-x-1" />
+                        <ChevronRight className="size-[1.25em] text-blue-500 opacity-0 group-hover:opacity-100 transition-all transform group-hover:translate-x-1" />
                       </h3>
-                      <p className="text-sm text-gray-500 mt-1 line-clamp-2">
+                      <p className="text-fluid-body text-gray-500 mt-1 line-clamp-2 text-pretty">
                         {t(sub.description)}
                       </p>
-                      <div className="flex items-center gap-2 mt-4 text-[10px] font-bold text-blue-600 uppercase tracking-wider">
-                        <Clock className="w-3 h-3" /> {t(sub.date)}
+                      <div className="flex items-center gap-2 mt-4 text-fluid-label font-bold text-blue-600 uppercase tracking-wider">
+                        <Clock className="size-[1em]" /> {t(sub.date)}
                       </div>
                     </motion.div>
                   ))}

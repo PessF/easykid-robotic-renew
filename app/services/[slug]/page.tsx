@@ -5,6 +5,8 @@ import { notFound } from "next/navigation";
 import { services } from "@/src/data/services";
 import { ServiceDetail } from "../service-view";
 
+import { CompetitionDetail } from "../competition-detail";
+
 type Props = { params: Promise<{ slug: string }> };
 
 export function generateStaticParams() {
@@ -23,5 +25,6 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 }
 
 export default async function Page(props: Props) {
-  return <ServiceDetail service={await resolveService(props)} />;
+  const service = await resolveService(props);
+  return service.slug === "competitions" ? <CompetitionDetail service={service} /> : <ServiceDetail service={service} />;
 }
